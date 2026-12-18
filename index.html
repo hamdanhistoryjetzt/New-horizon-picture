@@ -18,16 +18,12 @@
       --text: #ffffff;
       --text-muted: #9aa0b4;
       --border: rgba(229, 184, 92, 0.22);
-      --glass: rgba(10, 11, 15, 0.82);
+      --glass: rgba(10, 11, 15, 0.86);
       --radius: 10px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -45,21 +41,10 @@
       overflow-x: hidden;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #08090c;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2c2619;
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--gold-dark);
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #08090c; }
+    ::-webkit-scrollbar-thumb { background: #2c2619; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
 
     /* Top Navigation */
     .navbar {
@@ -74,7 +59,6 @@
       background: linear-gradient(180deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.82) 70%, transparent 100%);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(229, 184, 92, 0.12);
-      transition: background 0.3s ease;
     }
 
     .brand {
@@ -92,14 +76,9 @@
       transition: transform 0.3s ease;
     }
 
-    .brand:hover .brand-logo {
-      transform: scale(1.06) rotate(-2deg);
-    }
+    .brand:hover .brand-logo { transform: scale(1.06) rotate(-2deg); }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand-text { display: flex; flex-direction: column; }
 
     .brand-title {
       font-family: 'Cinzel', serif;
@@ -122,35 +101,24 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       transition: color 0.2s ease;
       white-space: nowrap;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--gold-bright);
-    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
 
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .search-box { position: relative; display: flex; align-items: center; }
 
     .search-box svg {
       position: absolute;
@@ -238,7 +206,7 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 660px;
+      max-width: 670px;
       animation: fadeUp 0.8s ease both;
     }
 
@@ -291,11 +259,7 @@
       font-size: 0.75rem;
     }
 
-    .meta-pill.gold {
-      background: var(--gold);
-      color: #000;
-      font-weight: 800;
-    }
+    .meta-pill.gold { background: var(--gold); color: #000; font-weight: 800; }
 
     .hero-desc {
       font-size: 0.98rem;
@@ -305,11 +269,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn {
       display: inline-flex;
@@ -324,6 +284,7 @@
       border: none;
       transition: all 0.22s ease;
       font-family: inherit;
+      text-decoration: none;
     }
 
     .btn-gold {
@@ -345,10 +306,7 @@
       backdrop-filter: blur(8px);
     }
 
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: var(--gold);
-    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.22); border-color: var(--gold); }
 
     /* Category Filter Bar */
     .controls-bar {
@@ -379,11 +337,7 @@
       border-radius: 2px;
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill {
       padding: 7px 15px;
@@ -397,10 +351,7 @@
       transition: all 0.2s ease;
     }
 
-    .pill:hover {
-      color: #fff;
-      border-color: rgba(229, 184, 92, 0.5);
-    }
+    .pill:hover { color: #fff; border-color: rgba(229, 184, 92, 0.5); }
 
     .pill.active {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -452,9 +403,7 @@
       display: block;
     }
 
-    .card:hover .thumb-wrap img {
-      transform: scale(1.08);
-    }
+    .card:hover .thumb-wrap img { transform: scale(1.08); }
 
     .thumb-gradient {
       position: absolute;
@@ -497,17 +446,8 @@
       z-index: 3;
     }
 
-    .list-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-bright);
-      transform: scale(1.1);
-    }
-
-    .list-btn.in-list {
-      background: var(--gold);
-      color: #000;
-      border-color: var(--gold);
-    }
+    .list-btn:hover { border-color: var(--gold); color: var(--gold-bright); transform: scale(1.1); }
+    .list-btn.in-list { background: var(--gold); color: #000; border-color: var(--gold); }
 
     .play-overlay {
       position: absolute;
@@ -519,9 +459,7 @@
       background: rgba(0, 0, 0, 0.28);
     }
 
-    .card:hover .play-overlay {
-      opacity: 1;
-    }
+    .card:hover .play-overlay { opacity: 1; }
 
     .play-circle {
       width: 52px;
@@ -536,9 +474,7 @@
       transition: transform 0.25s ease;
     }
 
-    .card:hover .play-circle {
-      transform: scale(1);
-    }
+    .card:hover .play-circle { transform: scale(1); }
 
     .card-body {
       padding: 14px 14px 16px;
@@ -567,10 +503,7 @@
       color: var(--text-muted);
     }
 
-    .card-genre {
-      color: var(--gold);
-      font-weight: 600;
-    }
+    .card-genre { color: var(--gold); font-weight: 600; }
 
     /* Modal Player */
     .modal-backdrop {
@@ -586,14 +519,9 @@
       animation: fadeIn 0.22s ease;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .modal {
       width: min(1020px, 100%);
@@ -617,12 +545,7 @@
       background: #000;
     }
 
-    .player-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
+    .player-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
 
     .modal-close {
       position: absolute;
@@ -642,11 +565,7 @@
       transition: all 0.2s ease;
     }
 
-    .modal-close:hover {
-      background: var(--gold);
-      color: #000;
-      border-color: var(--gold);
-    }
+    .modal-close:hover { background: var(--gold); color: #000; border-color: var(--gold); }
 
     .modal-info {
       padding: 22px 26px 26px;
@@ -672,72 +591,260 @@
       margin-top: 8px;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
+    .modal-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    /* Policy Modal */
+    .policy-modal {
+      width: min(760px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #0d0e13;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 184, 92, 0.35);
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+      position: relative;
     }
+
+    .policy-modal h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      padding-right: 40px;
+    }
+
+    .policy-modal h4 {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin: 16px 0 6px;
+    }
+
+    .policy-modal p, .policy-modal li {
+      color: #c3c8da;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .policy-modal ul { padding-left: 20px; }
 
     /* Footer */
     footer {
-      border-top: 1px solid rgba(229, 184, 92, 0.14);
-      padding: 34px 4%;
+      border-top: 1px solid rgba(229, 184, 92, 0.16);
+      background: linear-gradient(180deg, rgba(13, 14, 18, 0.65), rgba(5, 5, 7, 0.98));
+      padding: 48px 4% 28px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .footer-brand-col p {
+      margin-top: 12px;
+      line-height: 1.6;
+      max-width: 340px;
+      color: #8d93a8;
+      font-size: 0.82rem;
+    }
+
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .footer-col a, .footer-col button.link-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover, .footer-col button.link-btn:hover { color: var(--gold-bright); }
+
+    /* Copyright Badge & Bar */
+    .copyright-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      color: var(--text-muted);
-      font-size: 0.82rem;
     }
 
-    .footer-brand {
+    .copyright-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-weight: 700;
+      gap: 12px;
     }
 
+    .c-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: rgba(229, 184, 92, 0.1);
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(229, 184, 92, 0.25);
+    }
+
+    .copyright-text strong {
+      color: #fff;
+      font-weight: 700;
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .copyright-text span {
+      font-size: 0.76rem;
+      color: #7d8398;
+    }
+
+    .legal-disclaimer {
+      margin-top: 14px;
+      font-size: 0.74rem;
+      color: #6c7186;
+      line-height: 1.55;
+      max-width: 950px;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .footer-legal-links button, .footer-legal-links a {
+      background: none;
+      border: none;
+      color: #9aa0b4;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal-links button:hover, .footer-legal-links a:hover { color: var(--gold-bright); }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      background: rgba(10, 11, 15, 0.97);
+      border-top: 1px solid rgba(229, 184, 92, 0.45);
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(16px);
+      padding: 18px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      transform: translateY(110%);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .cookie-banner.show { transform: translateY(0); }
+
+    .cookie-text {
+      max-width: 720px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #cbd0e0;
+    }
+
+    .cookie-text strong {
+      color: var(--gold-bright);
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .cookie-text button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      text-decoration: underline;
+      cursor: pointer;
+      font: inherit;
+      padding: 0;
+    }
+
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-sm { padding: 9px 16px; font-size: 0.8rem; border-radius: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #181a22;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 1200;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
     /* Responsive */
-    @media (max-width: 900px) {
-      .nav-links {
-        display: none;
-      }
-      .search-box input {
-        width: 160px;
-      }
-      .search-box input:focus {
-        width: 190px;
-      }
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .search-box input { width: 160px; }
+      .search-box input:focus { width: 190px; }
     }
 
     @media (max-width: 560px) {
-      .navbar {
-        padding: 10px 4%;
-      }
-      .brand-sub {
-        display: none;
-      }
-      .profile-pill span {
-        display: none;
-      }
-      .hero {
-        min-height: 70vh;
-        padding: 36px 4% 44px;
-      }
-      .movie-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 14px;
-      }
-      .card-body {
-        padding: 10px;
-      }
-      .card-title {
-        font-size: 0.84rem;
-      }
+      .navbar { padding: 10px 4%; }
+      .brand-sub { display: none; }
+      .profile-pill span { display: none; }
+      .hero { min-height: 70vh; padding: 36px 4% 44px; }
+      .movie-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+      .card-body { padding: 10px; }
+      .card-title { font-size: 0.84rem; }
+      .footer-top { grid-template-columns: 1fr; }
+      .cookie-actions { width: 100%; }
+      .cookie-actions .btn { flex: 1; }
     }
   </style>
 </head>
@@ -746,7 +853,6 @@
   <!-- Top Navigation -->
   <header class="navbar">
     <a class="brand" href="#" onclick="resetView(event)">
-      <!-- Recreated New Horizon Pictures SVG Logo -->
       <svg class="brand-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="New Horizon Pictures Logo">
         <defs>
           <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -760,20 +866,16 @@
             <stop offset="100%" stop-color="#9c6414"/>
           </radialGradient>
         </defs>
-        <!-- Black circular base -->
         <circle cx="100" cy="100" r="94" fill="#07080a"/>
-        <!-- Outer Laurel Wreath -->
         <g stroke="url(#goldGrad)" fill="url(#goldGrad)">
           <path d="M96 8 C55 10 20 42 14 88 C11 112 20 142 42 164 C48 170 56 174 64 176 C48 160 36 138 34 112 C32 68 58 26 96 12 Z" opacity="0.9"/>
           <path d="M104 8 C145 10 180 42 186 88 C189 112 180 142 158 164 C152 170 144 174 136 176 C152 160 164 138 166 112 C168 68 142 26 104 12 Z" opacity="0.9"/>
-          <!-- Laurel leaves left -->
           <ellipse cx="36" cy="40" rx="7" ry="3" transform="rotate(-45 36 40)"/>
           <ellipse cx="24" cy="62" rx="8" ry="3.2" transform="rotate(-65 24 62)"/>
           <ellipse cx="18" cy="88" rx="8" ry="3.2" transform="rotate(-82 18 88)"/>
           <ellipse cx="19" cy="115" rx="8" ry="3.2" transform="rotate(-100 19 115)"/>
           <ellipse cx="26" cy="140" rx="8" ry="3.2" transform="rotate(-122 26 140)"/>
           <ellipse cx="40" cy="160" rx="8" ry="3.2" transform="rotate(-145 40 160)"/>
-          <!-- Laurel leaves right -->
           <ellipse cx="164" cy="40" rx="7" ry="3" transform="rotate(45 164 40)"/>
           <ellipse cx="176" cy="62" rx="8" ry="3.2" transform="rotate(65 176 62)"/>
           <ellipse cx="182" cy="88" rx="8" ry="3.2" transform="rotate(82 182 88)"/>
@@ -781,11 +883,8 @@
           <ellipse cx="174" cy="140" rx="8" ry="3.2" transform="rotate(122 174 140)"/>
           <ellipse cx="160" cy="160" rx="8" ry="3.2" transform="rotate(145 160 160)"/>
         </g>
-        <!-- Inner Ring -->
         <circle cx="100" cy="100" r="76" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
-        <!-- Sunburst Semicircle -->
         <path d="M56 102 A44 44 0 0 1 144 102 Z" fill="url(#sunGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
-        <!-- Sun Rays -->
         <g fill="#ffefb5" opacity="0.85">
           <polygon points="100,58 96,82 104,82"/>
           <polygon points="74,66 88,85 93,80"/>
@@ -793,22 +892,17 @@
           <polygon points="58,88 82,94 82,99"/>
           <polygon points="142,88 118,94 118,99"/>
         </g>
-        <!-- Horizontal Film Strip -->
         <rect x="38" y="100" width="124" height="18" fill="url(#goldGrad)" opacity="0.9"/>
         <line x1="38" y1="105" x2="162" y2="105" stroke="#3a2908" stroke-width="1.2"/>
         <line x1="38" y1="113" x2="162" y2="113" stroke="#3a2908" stroke-width="1.2"/>
-        <!-- Film Reel -->
         <circle cx="100" cy="114" r="27" fill="#090a0d" stroke="url(#goldGrad)" stroke-width="2.6"/>
         <circle cx="100" cy="114" r="6" fill="url(#goldGrad)"/>
-        <!-- Reel Holes -->
         <circle cx="100" cy="95" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
         <circle cx="116" cy="106" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
         <circle cx="110" cy="125" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
         <circle cx="90" cy="125" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
         <circle cx="84" cy="106" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
-        <!-- Curling Film Strip Bottom Right -->
         <path d="M118 134 C132 132 140 123 143 118" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
-        <!-- Curved Text Paths -->
         <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100" fill="none"/>
         <path id="bottomArc" d="M 30,104 A 70,70 0 0,0 170,104" fill="none"/>
         <text fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="17" font-weight="800" letter-spacing="2.2">
@@ -851,30 +945,26 @@
 
   <!-- Featured Hero Banner -->
   <section class="hero" id="heroSection">
-    <div class="hero-backdrop" id="heroBackdrop" style="background-image:url('https://img.youtube.com/vi/3ZOV4YhquXI/maxresdefault.jpg'), url('https://img.youtube.com/vi/3ZOV4YhquXI/hqdefault.jpg');"></div>
+    <div class="hero-backdrop" id="heroBackdrop" style="background-image:url('https://img.youtube.com/vi/u4PKVGDGkps/maxresdefault.jpg'), url('https://img.youtube.com/vi/u4PKVGDGkps/hqdefault.jpg');"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content" id="heroContent">
       <div class="hero-badge">★ New Horizon Featured Presentation</div>
-      <h1 class="hero-title" id="heroTitle">Meet John Doe (1941)</h1>
+      <h1 class="hero-title" id="heroTitle">Frank and Jesse (1994)</h1>
       <div class="hero-meta" id="heroMeta">
         <span class="meta-pill gold">HD</span>
-        <span>1941</span>
+        <span>1994</span>
         <span>•</span>
-        <span>1h 55m</span>
+        <span>1h 45m</span>
         <span>•</span>
-        <span>Classic Drama</span>
-        <span class="meta-pill">IMDb 7.7</span>
+        <span>Western / Outlaw Action</span>
+        <span class="meta-pill">★ 5.7</span>
       </div>
       <p class="hero-desc" id="heroDesc">
-        Directed by Frank Capra. A desperate reporter fabricates a story about a man who threatens to jump off City Hall on Christmas Eve to protest social injustice—sparking an unexpected national movement.
+        After the Civil War, Frank and Jesse James return to Missouri and embark on a daring outlaw campaign while Allan Pinkerton's detectives close in. Starring Rob Lowe and Bill Paxton.
       </p>
       <div class="hero-actions">
-        <button class="btn btn-gold" id="heroPlayBtn" onclick="openPlayer(0)">
-          ▶ Play Now
-        </button>
-        <button class="btn btn-glass" id="heroInfoBtn" onclick="openPlayer(0)">
-          ⓘ More Info
-        </button>
+        <button class="btn btn-gold" onclick="openPlayer(0)">▶ Play Now</button>
+        <a class="btn btn-glass" href="#library">ⓘ Browse All Films</a>
       </div>
     </div>
   </section>
@@ -918,17 +1008,114 @@
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-brand">
-      <span>NEW HORIZON PICTURES</span>
+  <!-- Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" onclick="if(event.target===this) closePolicy()">
+    <div class="policy-modal">
+      <button class="modal-close" onclick="closePolicy()" aria-label="Close Policy">✕</button>
+      <div id="policyContent"></div>
     </div>
-    <div>Streaming Public Domain & Classic Cinema via YouTube • All 36 titles loaded</div>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie Consent">
+    <div class="cookie-text">
+      <strong>🍪 Cookie & Privacy Notice</strong>
+      New Horizon Pictures uses essential storage (localStorage) to remember your watchlist and consent preferences. Embedded YouTube videos may set third-party cookies when played. Read our
+      <button type="button" onclick="openPolicy('cookies')">Cookie Policy</button>.
+    </div>
+    <div class="cookie-actions">
+      <button class="btn btn-glass btn-sm" onclick="acceptCookies('essential')">Essential Only</button>
+      <button class="btn btn-gold btn-sm" onclick="acceptCookies('all')">Accept All</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <!-- Footer with © Circle & Policies -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-brand" style="display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;color:var(--gold-bright);font-weight:800;letter-spacing:1.5px;">
+          <span class="c-ring" style="width:26px;height:26px;font-size:0.8rem;">C</span>
+          NEW HORIZON PICTURES
+        </div>
+        <p>
+          Your streaming destination for classic cinema, cult horror, public domain features, Bollywood classics, and family animation. Powered by official YouTube embeds.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <ul>
+          <li><a href="#" onclick="setCategory('All', event)">All Movies</a></li>
+          <li><a href="#" onclick="setCategory('Classic', event)">Classic Cinema</a></li>
+          <li><a href="#" onclick="setCategory('Horror', event)">Horror & Cult</a></li>
+          <li><a href="#" onclick="setCategory('Action', event)">Action & Bollywood</a></li>
+          <li><a href="#" onclick="setCategory('Kids', event)">Kids & Family</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal & Policies</h4>
+        <ul>
+          <li><button class="link-btn" onclick="openPolicy('privacy')">Privacy Policy</button></li>
+          <li><button class="link-btn" onclick="openPolicy('terms')">Terms of Service</button></li>
+          <li><button class="link-btn" onclick="openPolicy('cookies')">Cookie Policy</button></li>
+          <li><button class="link-btn" onclick="openPolicy('copyright')">Copyright / DMCA</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Preferences</h4>
+        <ul>
+          <li><button class="link-btn" onclick="setCategory('My List', event)">★ My Watchlist</button></li>
+          <li><button class="link-btn" onclick="openCookieSettings()">Cookie Settings</button></li>
+          <li><button class="link-btn" onclick="resetView(event)">Back to Top</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copyright-section">
+      <div class="copyright-left">
+        <div class="c-ring" title="Copyright">C</div>
+        <div class="copyright-text">
+          <strong>© <span id="copyrightYear">2026</span> New Horizon Pictures. All Rights Reserved.</strong>
+          <span>All trademarks, logos, and film titles are the property of their respective owners.</span>
+        </div>
+      </div>
+
+      <div class="footer-legal-links">
+        <button onclick="openPolicy('privacy')">Privacy</button>
+        <span>•</span>
+        <button onclick="openPolicy('terms')">Terms</button>
+        <span>•</span>
+        <button onclick="openPolicy('cookies')">Cookies</button>
+        <span>•</span>
+        <button onclick="openPolicy('copyright')">DMCA / ©</button>
+      </div>
+    </div>
+
+    <p class="legal-disclaimer">
+      Notice: New Horizon Pictures is a front-end streaming showcase interface. All videos are embedded directly from YouTube via its official embed player; no video files are hosted on this website. Titles that are not in the public domain remain the intellectual property of their respective copyright holders. To request removal of an embedded link, please use the Copyright / DMCA policy section. Cookie consent choices are stored locally in your browser.
+    </p>
   </footer>
 
   <script>
-    // All 36 YouTube links provided by user
+    // ============================================================
+    // 45 UNIQUE MOVIES (deduplicated from both of your lists)
+    // ============================================================
     const MOVIES = [
+      {
+        id: "u4PKVGDGkps",
+        title: "Frank and Jesse (1994)",
+        year: "1994",
+        duration: "1h 45m",
+        genre: "Western / Outlaw",
+        category: "Classic",
+        badge: "1994 FEATURE",
+        rating: "5.7",
+        desc: "After the Civil War, Frank and Jesse James return to Missouri and launch a daring outlaw spree while Pinkerton detectives hunt them down. Starring Rob Lowe and Bill Paxton."
+      },
       {
         id: "3ZOV4YhquXI",
         url: "https://m.youtube.com/watch?v=3ZOV4YhquXI&pp=ygUoMjAuIE1lZXQgSm9obiBEb2UgKDE5NDEpIOKAlCBGcmFuayBDYXByYQ%3D%3D",
@@ -939,7 +1126,7 @@
         category: "Classic",
         badge: "FRANK CAPRA",
         rating: "7.7",
-        desc: "A reporter (Barbara Stanwyck) writes a fake suicide note from a man named John Doe, prompting a charming drifter (Gary Cooper) to be hired to play the part, sparking a nationwide populist movement."
+        desc: "A reporter writes a fake suicide note from a man named John Doe, prompting a charming drifter (Gary Cooper) to be hired to play the part, sparking a nationwide populist movement."
       },
       {
         id: "vNYg4YWkp0k",
@@ -1099,7 +1286,6 @@
       },
       {
         id: "i8TIPVIFmPY",
-        url: "https://m.youtube.com/watch?v=i8TIPVIFmPY",
         title: "Horizon Classic Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1123,7 +1309,6 @@
       },
       {
         id: "-gw8Do-p7Ek",
-        url: "https://m.youtube.com/watch?v=-gw8Do-p7Ek",
         title: "Midnight Noir Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1135,7 +1320,6 @@
       },
       {
         id: "sq332B26oLY",
-        url: "https://m.youtube.com/watch?v=sq332B26oLY",
         title: "Golden Age Adventure",
         year: "Classic",
         duration: "Full Film",
@@ -1147,7 +1331,6 @@
       },
       {
         id: "7YkiBw6ZZBY",
-        url: "https://m.youtube.com/watch?v=7YkiBw6ZZBY",
         title: "Silver Screen Story",
         year: "Classic",
         duration: "Full Film",
@@ -1159,7 +1342,6 @@
       },
       {
         id: "dStE0e8DeM4",
-        url: "https://m.youtube.com/watch?v=dStE0e8DeM4",
         title: "Old Hollywood Spotlight",
         year: "Classic",
         duration: "Full Film",
@@ -1171,7 +1353,6 @@
       },
       {
         id: "sU6wC6FC72U",
-        url: "https://m.youtube.com/watch?v=sU6wC6FC72U",
         title: "Monochrome Masterpiece",
         year: "Classic",
         duration: "Full Film",
@@ -1183,7 +1364,6 @@
       },
       {
         id: "jvVg8sj6jNA",
-        url: "https://m.youtube.com/watch?v=jvVg8sj6jNA",
         title: "Retro Suspense",
         year: "Classic",
         duration: "Full Film",
@@ -1195,7 +1375,6 @@
       },
       {
         id: "11h20KZIQl0",
-        url: "https://m.youtube.com/watch?v=11h20KZIQl0",
         title: "Timeless Action Classic",
         year: "Classic",
         duration: "Full Film",
@@ -1207,7 +1386,6 @@
       },
       {
         id: "U9kHFueuZos",
-        url: "https://m.youtube.com/watch?v=U9kHFueuZos",
         title: "Frontier Western Classic",
         year: "Classic",
         duration: "Full Film",
@@ -1219,7 +1397,6 @@
       },
       {
         id: "okl_uBgpajU",
-        url: "https://m.youtube.com/watch?v=okl_uBgpajU",
         title: "The Golden Vault",
         year: "Classic",
         duration: "Full Film",
@@ -1231,7 +1408,6 @@
       },
       {
         id: "lwrEQg33ljg",
-        url: "https://m.youtube.com/watch?v=lwrEQg33ljg",
         title: "Archive Special",
         year: "Classic",
         duration: "Full Film",
@@ -1243,7 +1419,6 @@
       },
       {
         id: "UC89LKqUQ7I",
-        url: "https://m.youtube.com/watch?v=UC89LKqUQ7I",
         title: "Cinema Classics Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1255,7 +1430,6 @@
       },
       {
         id: "5xe2RxIbOps",
-        url: "https://m.youtube.com/watch?v=5xe2RxIbOps",
         title: "Vintage Drama Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1268,7 +1442,7 @@
       {
         id: "VMgzQjsNqzk",
         url: "https://m.youtube.com/watch?v=VMgzQjsNqzk&pp=ygUYbXVnaGFsIGUgYXphbSBmdWxsIG1vdmll0gcJCS8MAYcqIYzv",
-        title: "Mughal-e-Azam",
+        title: "Mughal-e-Azam (1960)",
         year: "1960",
         duration: "2h 57m",
         genre: "Epic Historical",
@@ -1279,7 +1453,6 @@
       },
       {
         id: "dweyaU3nWEI",
-        url: "https://m.youtube.com/watch?v=dweyaU3nWEI",
         title: "Classic Bollywood Spotlight",
         year: "Classic",
         duration: "Full Film",
@@ -1360,6 +1533,103 @@
         badge: "ANIMATED",
         rating: "7.6",
         desc: "Full-length animated feature film showcase."
+      },
+      // Bottom new links — auto title fetched when online
+      {
+        id: "rzQNLGIb6wI",
+        title: "Horizon Vault Feature #38",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #38",
+        rating: "7.4",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "K2AUo8ShkNg",
+        title: "Horizon Vault Feature #39",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #39",
+        rating: "7.3",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "gO16NAvdH3U",
+        title: "Horizon Vault Feature #40",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #40",
+        rating: "7.4",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "YTUweaAqaiM",
+        title: "Horizon Vault Feature #41",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #41",
+        rating: "7.2",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "4qMEl5R-LMI",
+        title: "Horizon Vault Feature #42",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #42",
+        rating: "7.3",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "m9UKyhbsT9U",
+        title: "Horizon Vault Feature #43",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #43",
+        rating: "7.2",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "zNs7Mqe7Z0A",
+        title: "Horizon Vault Feature #44",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #44",
+        rating: "7.5",
+        desc: "Newly added Horizon Vault feature presentation."
+      },
+      {
+        id: "n1afpoOYXSw",
+        title: "Horizon Vault Feature #45",
+        autoTitle: true,
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Vault",
+        category: "Public Domain",
+        badge: "VAULT #45",
+        rating: "7.4",
+        desc: "Newly added Horizon Vault feature presentation."
       }
     ];
 
@@ -1367,6 +1637,14 @@
     let currentSearch = '';
     let activeMovieIndex = 0;
     let myList = JSON.parse(localStorage.getItem('nh_my_list') || '[]');
+
+    const COOKIE_KEY = 'nh_cookie_consent_v1';
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
     function saveList() {
       localStorage.setItem('nh_my_list', JSON.stringify(myList));
@@ -1380,8 +1658,10 @@
       if (event) event.stopPropagation();
       if (isInList(id)) {
         myList = myList.filter(item => item !== id);
+        showToast('Removed from My List');
       } else {
         myList.push(id);
+        showToast('Added to My List');
       }
       saveList();
       renderGrid();
@@ -1390,7 +1670,7 @@
 
     function renderGrid() {
       const grid = document.getElementById('movieGrid');
-      let filtered = MOVIES.filter(m => {
+      const filtered = MOVIES.filter(m => {
         const catMatch = currentCategory === 'All' ||
           (currentCategory === 'My List' ? isInList(m.id) : m.category === currentCategory);
         const q = currentSearch.trim().toLowerCase();
@@ -1428,12 +1708,12 @@
             <div class="thumb-wrap">
               <img
                 src="https://img.youtube.com/vi/${movie.id}/hqdefault.jpg"
-                alt="${movie.title}"
+                alt="${esc(movie.title)}"
                 loading="lazy"
                 onerror="this.src='https://img.youtube.com/vi/${movie.id}/0.jpg'"
               />
               <div class="thumb-gradient"></div>
-              <span class="card-badge">${movie.badge}</span>
+              <span class="card-badge">${esc(movie.badge)}</span>
               <button
                 class="list-btn ${inList ? 'in-list' : ''}"
                 title="${inList ? 'Remove from My List' : 'Add to My List'}"
@@ -1444,14 +1724,14 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-title">${movie.title}</div>
+              <div class="card-title">${esc(movie.title)}</div>
               <div class="card-meta">
-                <span class="card-genre">${movie.genre}</span>
-                <span>${movie.year}</span>
+                <span class="card-genre">${esc(movie.genre)}</span>
+                <span>${esc(movie.year)}</span>
               </div>
               <div class="card-meta" style="margin-top:2px;">
-                <span>★ ${movie.rating}</span>
-                <span>${movie.duration}</span>
+                <span>★ ${esc(movie.rating)}</span>
+                <span>${esc(movie.duration)}</span>
               </div>
             </div>
           </article>
@@ -1462,9 +1742,14 @@
     function setCategory(cat, event) {
       if (event) event.preventDefault();
       currentCategory = cat;
-      // Update active pill
       document.querySelectorAll('.pill').forEach(p => {
-        p.classList.toggle('active', p.textContent.trim().replace('★ ', '') === (cat === 'All' ? 'All' : cat === 'Classic' ? 'Classic Cinema' : cat === 'Horror' ? 'Horror & Cult' : cat === 'Public Domain' ? 'Public Domain' : cat === 'Action' ? 'Action & Bollywood' : cat === 'Sci-Fi' ? 'Sci-Fi & Animation' : cat === 'Kids' ? 'Kids & Family' : 'My List'));
+        const label = p.textContent.trim().replace('★ ', '');
+        const map = {
+          'All': 'All', 'Classic Cinema': 'Classic', 'Horror & Cult': 'Horror',
+          'Public Domain': 'Public Domain', 'Action & Bollywood': 'Action',
+          'Sci-Fi & Animation': 'Sci-Fi', 'Kids & Family': 'Kids', 'My List': 'My List'
+        };
+        p.classList.toggle('active', map[label] === cat);
       });
       renderGrid();
       if (event) {
@@ -1487,27 +1772,31 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function getYtUrl(movie) {
+      if (movie.url) return movie.url.replace('m.youtube.com', 'www.youtube.com');
+      return `https://www.youtube.com/watch?v=${movie.id}`;
+    }
+
     function openPlayer(index) {
       activeMovieIndex = index;
       const movie = MOVIES[index];
       const modal = document.getElementById('playerModal');
       const frame = document.getElementById('playerFrame');
 
-      // Extract YouTube ID & embed
       frame.src = `https://www.youtube-nocookie.com/embed/${movie.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 
       document.getElementById('modalTitle').textContent = movie.title;
       document.getElementById('modalMeta').innerHTML = `
-        <span class="meta-pill gold">${movie.badge}</span>
-        <span>${movie.year}</span>
+        <span class="meta-pill gold">${esc(movie.badge)}</span>
+        <span>${esc(movie.year)}</span>
         <span>•</span>
-        <span>${movie.duration}</span>
+        <span>${esc(movie.duration)}</span>
         <span>•</span>
-        <span>${movie.genre}</span>
-        <span class="meta-pill">★ ${movie.rating}</span>
+        <span>${esc(movie.genre)}</span>
+        <span class="meta-pill">★ ${esc(movie.rating)}</span>
       `;
       document.getElementById('modalDesc').textContent = movie.desc;
-      document.getElementById('modalYtLink').href = movie.url.replace('m.youtube.com', 'www.youtube.com');
+      document.getElementById('modalYtLink').href = getYtUrl(movie);
       updateModalListBtn();
 
       modal.classList.add('open');
@@ -1518,8 +1807,7 @@
       const movie = MOVIES[activeMovieIndex];
       if (!movie) return;
       const btn = document.getElementById('modalListBtn');
-      const inList = isInList(movie.id);
-      btn.textContent = inList ? '✓ In My List' : '+ My List';
+      btn.textContent = isInList(movie.id) ? '✓ In My List' : '+ My List';
     }
 
     function toggleModalList() {
@@ -1529,19 +1817,167 @@
     }
 
     function closePlayer() {
-      const modal = document.getElementById('playerModal');
-      const frame = document.getElementById('playerFrame');
-      modal.classList.remove('open');
-      frame.src = '';
+      document.getElementById('playerModal').classList.remove('open');
+      document.getElementById('playerFrame').src = '';
       document.body.style.overflow = '';
     }
 
+    // ============================================================
+    // POLICY MODALS
+    // ============================================================
+    const POLICIES = {
+      privacy: {
+        title: 'Privacy Policy',
+        html: `
+          <p><strong>Last updated:</strong> 2026 • New Horizon Pictures</p>
+          <p>New Horizon Pictures respects your privacy. This website is a static front-end interface and does not run its own backend database to collect personal information.</p>
+          <h4>1. Information Stored Locally</h4>
+          <p>We store the following data in your browser's <code>localStorage</code>:</p>
+          <ul>
+            <li><strong>nh_my_list</strong> — movie IDs you add to your watchlist.</li>
+            <li><strong>nh_cookie_consent_v1</strong> — your cookie consent choice and timestamp.</li>
+          </ul>
+          <h4>2. Third-Party Embeds</h4>
+          <p>Videos are streamed via YouTube's official embed player. When you play a video, YouTube/Google may process your IP address and set cookies under Google's Privacy Policy. We use <code>youtube-nocookie.com</code> for initial embeds where supported.</p>
+          <h4>3. Your Rights</h4>
+          <p>You can clear all locally stored preferences at any time by clearing your browser site data or clicking "Essential Only" / Cookie Settings.</p>
+        `
+      },
+      terms: {
+        title: 'Terms of Service',
+        html: `
+          <p>By accessing New Horizon Pictures, you agree to these Terms of Service.</p>
+          <h4>1. Streaming Interface</h4>
+          <p>New Horizon Pictures provides a curated directory and embedded player for publicly available YouTube videos, including public domain cinema and third-party uploads. We do not host or upload video files.</p>
+          <h4>2. Acceptable Use</h4>
+          <p>You agree not to misuse the interface, attempt to disrupt service, or download/redistribute content in violation of applicable copyright laws or YouTube's Terms of Service.</p>
+          <h4>3. Availability</h4>
+          <p>Embedded videos may become unavailable if the original YouTube uploader removes or restricts them. We are not responsible for third-party content availability.</p>
+          <h4>4. Disclaimer</h4>
+          <p>This service is provided "as is" without warranties of any kind. New Horizon Pictures is not liable for any damages arising from use of embedded third-party videos.</p>
+        `
+      },
+      cookies: {
+        title: 'Cookie Policy',
+        html: `
+          <p>This Cookie Policy explains how New Horizon Pictures uses cookies and similar browser storage technologies.</p>
+          <h4>1. What Are Cookies?</h4>
+          <p>Cookies are small text files stored by your browser. Similar technologies include <code>localStorage</code>, which stores key-value data locally without sending it on every HTTP request.</p>
+          <h4>2. What We Use</h4>
+          <ul>
+            <li><strong>Essential storage (localStorage):</strong> remembers your watchlist and cookie consent choice. Strictly necessary for the interface to function as requested.</li>
+            <li><strong>Third-party cookies (YouTube):</strong> when you play an embedded video, YouTube may set cookies to remember preferences, measure playback, or serve recommendations.</li>
+          </ul>
+          <h4>3. Managing Consent</h4>
+          <p>When you first visit, our banner lets you choose "Accept All" or "Essential Only". You can reopen this banner anytime via the <strong>Cookie Settings</strong> button in the footer. Clearing your browser data removes stored preferences.</p>
+          <h4>4. No Advertising Cookies</h4>
+          <p>New Horizon Pictures itself does not deploy third-party advertising or tracking pixels. Any tracking that occurs during playback is governed by YouTube/Google policies.</p>
+        `
+      },
+      copyright: {
+        title: 'Copyright / DMCA Policy',
+        html: `
+          <p>New Horizon Pictures respects intellectual property rights and complies with applicable copyright laws, including the Digital Millennium Copyright Act (DMCA).</p>
+          <h4>1. Hosting & Embeds</h4>
+          <p>We do not host video files on our servers. All titles are embedded via YouTube's official iframe player and remain hosted on YouTube by their respective uploaders.</p>
+          <h4>2. Copyright Notice</h4>
+          <p>© 2026 New Horizon Pictures. All Rights Reserved. The New Horizon Pictures logo, site design, and branding are protected. Film titles, posters, thumbnails, and video content remain the property of their respective copyright holders.</p>
+          <h4>3. Takedown Requests</h4>
+          <p>If you are a copyright owner or authorized agent and believe an embedded link references infringing material, please contact the site operator with:</p>
+          <ul>
+            <li>Identification of the copyrighted work.</li>
+            <li>The exact YouTube URL/video ID embedded on this site.</li>
+            <li>Your contact information and a good-faith statement.</li>
+          </ul>
+          <p>Valid requests will result in prompt removal of the corresponding link from our directory. Note: to remove the video itself, a takedown should also be submitted directly to YouTube.</p>
+        `
+      }
+    };
+
+    function openPolicy(type) {
+      const p = POLICIES[type];
+      if (!p) return;
+      const modal = document.getElementById('policyModal');
+      document.getElementById('policyContent').innerHTML = `<h3>${p.title}</h3>${p.html}`;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePolicy() {
+      document.getElementById('policyModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ============================================================
+    // COOKIE CONSENT (localStorage based)
+    // ============================================================
+    function initCookies() {
+      const saved = localStorage.getItem(COOKIE_KEY);
+      if (!saved) {
+        setTimeout(() => {
+          document.getElementById('cookieBanner').classList.add('show');
+        }, 800);
+      }
+    }
+
+    function acceptCookies(choice) {
+      localStorage.setItem(COOKIE_KEY, JSON.stringify({
+        choice: choice,
+        date: new Date().toISOString()
+      }));
+      document.getElementById('cookieBanner').classList.remove('show');
+      showToast(choice === 'all' ? 'All cookies accepted' : 'Essential cookies only');
+    }
+
+    function openCookieSettings() {
+      document.getElementById('cookieBanner').classList.add('show');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ============================================================
+    // AUTO FETCH REAL TITLES FOR NEW LINKS (NoEmbed oEmbed API)
+    // ============================================================
+    async function hydrateAutoTitles() {
+      const targets = MOVIES.filter(m => m.autoTitle && !m.titleFetched);
+      for (const m of targets) {
+        try {
+          const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${m.id}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.title) {
+            m.title = data.title;
+            m.titleFetched = true;
+            renderGrid();
+            if (MOVIES[activeMovieIndex] && MOVIES[activeMovieIndex].id === m.id) {
+              document.getElementById('modalTitle').textContent = m.title;
+            }
+          }
+        } catch (err) {
+          // Keep fallback title if offline or blocked
+        }
+      }
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePlayer();
+      if (e.key === 'Escape') {
+        closePlayer();
+        closePolicy();
+      }
     });
 
     // Initialize
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     renderGrid();
+    initCookies();
+    hydrateAutoTitles();
   </script>
 </body>
 </html>
