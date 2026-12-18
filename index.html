@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Horizon Pictures — Stream Classics & Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --bg-elevated: #0d0e12;
+      --bg-card: #14161d;
+      --gold: #e5b85c;
+      --gold-bright: #f8d583;
+      --gold-dark: #9e7224;
+      --text: #ffffff;
+      --text-muted: #9aa0b4;
+      --border: rgba(229, 184, 92, 0.22);
+      --glass: rgba(10, 11, 15, 0.82);
+      --radius: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(229, 184, 92, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.08), transparent 32%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08090c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2619;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 4%;
+      background: linear-gradient(180deg, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.82) 70%, transparent 100%);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 184, 92, 0.12);
+      transition: background 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      filter: drop-shadow(0 0 12px rgba(229, 184, 92, 0.35));
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 3.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-bright);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 30px;
+      padding: 8px 16px 8px 36px;
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 220px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .search-box input:focus {
+      width: 270px;
+      border-color: var(--gold);
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 0 3px rgba(229, 184, 92, 0.18);
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 30px;
+      background: rgba(229, 184, 92, 0.12);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .profile-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 60px 4% 70px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(229, 184, 92, 0.15);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 25%;
+      filter: saturate(1.15) contrast(1.08);
+      transform: scale(1.03);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5, 5, 7, 0.95) 0%, rgba(5, 5, 7, 0.78) 42%, rgba(5, 5, 7, 0.25) 100%),
+        linear-gradient(0deg, var(--bg) 2%, transparent 55%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, rgba(229, 184, 92, 0.25), rgba(229, 184, 92, 0.08));
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+      color: #fff;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: #d0d4e4;
+      margin-bottom: 16px;
+    }
+
+    .meta-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .meta-pill.gold {
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #cbd0e0;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.22s ease;
+      font-family: inherit;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #080808;
+      box-shadow: 0 8px 24px rgba(229, 184, 92, 0.32);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(229, 184, 92, 0.48);
+      background: linear-gradient(135deg, #ffe39c, #edc36b);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--gold);
+    }
+
+    /* Category Filter Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 24px 4% 10px;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading::before {
+      content: '';
+      width: 4px;
+      height: 22px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      color: #fff;
+      border-color: rgba(229, 184, 92, 0.5);
+    }
+
+    .pill.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #000;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(229, 184, 92, 0.3);
+    }
+
+    /* Movie Grid */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+      padding: 18px 4% 50px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(229, 184, 92, 0.35);
+      z-index: 5;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #101218;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+
+    .card:hover .thumb-wrap img {
+      transform: scale(1.08);
+    }
+
+    .thumb-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(10, 11, 15, 0.92) 100%);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(5, 5, 7, 0.82);
+      border: 1px solid rgba(229, 184, 92, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .list-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(5, 5, 7, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      z-index: 3;
+    }
+
+    .list-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      transform: scale(1.1);
+    }
+
+    .list-btn.in-list {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(229, 184, 92, 0.92);
+      color: #000;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(229, 184, 92, 0.6);
+      transform: scale(0.85);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .play-circle {
+      transform: scale(1);
+    }
+
+    .card-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .card-genre {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Modal Player */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: min(1020px, 100%);
+      background: #0d0e13;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 184, 92, 0.35);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: popIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    .modal-info {
+      padding: 22px 26px 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 660px;
+      margin-top: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(229, 184, 92, 0.14);
+      padding: 34px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .search-box input {
+        width: 160px;
+      }
+      .search-box input:focus {
+        width: 190px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar {
+        padding: 10px 4%;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .profile-pill span {
+        display: none;
+      }
+      .hero {
+        min-height: 70vh;
+        padding: 36px 4% 44px;
+      }
+      .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+      }
+      .card-body {
+        padding: 10px;
+      }
+      .card-title {
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a class="brand" href="#" onclick="resetView(event)">
+      <!-- Recreated New Horizon Pictures SVG Logo -->
+      <svg class="brand-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="New Horizon Pictures Logo">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fce19b"/>
+            <stop offset="50%" stop-color="#e5b85c"/>
+            <stop offset="100%" stop-color="#9c7023"/>
+          </linearGradient>
+          <radialGradient id="sunGrad" cx="50%" cy="55%" r="55%">
+            <stop offset="0%" stop-color="#ffe89e"/>
+            <stop offset="55%" stop-color="#e5a93c"/>
+            <stop offset="100%" stop-color="#9c6414"/>
+          </radialGradient>
+        </defs>
+        <!-- Black circular base -->
+        <circle cx="100" cy="100" r="94" fill="#07080a"/>
+        <!-- Outer Laurel Wreath -->
+        <g stroke="url(#goldGrad)" fill="url(#goldGrad)">
+          <path d="M96 8 C55 10 20 42 14 88 C11 112 20 142 42 164 C48 170 56 174 64 176 C48 160 36 138 34 112 C32 68 58 26 96 12 Z" opacity="0.9"/>
+          <path d="M104 8 C145 10 180 42 186 88 C189 112 180 142 158 164 C152 170 144 174 136 176 C152 160 164 138 166 112 C168 68 142 26 104 12 Z" opacity="0.9"/>
+          <!-- Laurel leaves left -->
+          <ellipse cx="36" cy="40" rx="7" ry="3" transform="rotate(-45 36 40)"/>
+          <ellipse cx="24" cy="62" rx="8" ry="3.2" transform="rotate(-65 24 62)"/>
+          <ellipse cx="18" cy="88" rx="8" ry="3.2" transform="rotate(-82 18 88)"/>
+          <ellipse cx="19" cy="115" rx="8" ry="3.2" transform="rotate(-100 19 115)"/>
+          <ellipse cx="26" cy="140" rx="8" ry="3.2" transform="rotate(-122 26 140)"/>
+          <ellipse cx="40" cy="160" rx="8" ry="3.2" transform="rotate(-145 40 160)"/>
+          <!-- Laurel leaves right -->
+          <ellipse cx="164" cy="40" rx="7" ry="3" transform="rotate(45 164 40)"/>
+          <ellipse cx="176" cy="62" rx="8" ry="3.2" transform="rotate(65 176 62)"/>
+          <ellipse cx="182" cy="88" rx="8" ry="3.2" transform="rotate(82 182 88)"/>
+          <ellipse cx="181" cy="115" rx="8" ry="3.2" transform="rotate(100 181 115)"/>
+          <ellipse cx="174" cy="140" rx="8" ry="3.2" transform="rotate(122 174 140)"/>
+          <ellipse cx="160" cy="160" rx="8" ry="3.2" transform="rotate(145 160 160)"/>
+        </g>
+        <!-- Inner Ring -->
+        <circle cx="100" cy="100" r="76" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+        <!-- Sunburst Semicircle -->
+        <path d="M56 102 A44 44 0 0 1 144 102 Z" fill="url(#sunGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <!-- Sun Rays -->
+        <g fill="#ffefb5" opacity="0.85">
+          <polygon points="100,58 96,82 104,82"/>
+          <polygon points="74,66 88,85 93,80"/>
+          <polygon points="126,66 112,85 107,80"/>
+          <polygon points="58,88 82,94 82,99"/>
+          <polygon points="142,88 118,94 118,99"/>
+        </g>
+        <!-- Horizontal Film Strip -->
+        <rect x="38" y="100" width="124" height="18" fill="url(#goldGrad)" opacity="0.9"/>
+        <line x1="38" y1="105" x2="162" y2="105" stroke="#3a2908" stroke-width="1.2"/>
+        <line x1="38" y1="113" x2="162" y2="113" stroke="#3a2908" stroke-width="1.2"/>
+        <!-- Film Reel -->
+        <circle cx="100" cy="114" r="27" fill="#090a0d" stroke="url(#goldGrad)" stroke-width="2.6"/>
+        <circle cx="100" cy="114" r="6" fill="url(#goldGrad)"/>
+        <!-- Reel Holes -->
+        <circle cx="100" cy="95" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
+        <circle cx="116" cy="106" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
+        <circle cx="110" cy="125" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
+        <circle cx="90" cy="125" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
+        <circle cx="84" cy="106" r="6.5" fill="#13151b" stroke="url(#goldGrad)" stroke-width="2"/>
+        <!-- Curling Film Strip Bottom Right -->
+        <path d="M118 134 C132 132 140 123 143 118" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+        <!-- Curved Text Paths -->
+        <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100" fill="none"/>
+        <path id="bottomArc" d="M 30,104 A 70,70 0 0,0 170,104" fill="none"/>
+        <text fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="17" font-weight="800" letter-spacing="2.2">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">NEW HORIZON</textPath>
+        </text>
+        <text fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="16.5" font-weight="800" letter-spacing="2.5">
+          <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">PICTURES</textPath>
+        </text>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">New Horizon</span>
+        <span class="brand-sub">Pictures Streaming</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="setCategory('All', event)">Home</a></li>
+      <li><a href="#library" onclick="setCategory('Classic', event)">Classics</a></li>
+      <li><a href="#library" onclick="setCategory('Horror', event)">Horror & Cult</a></li>
+      <li><a href="#library" onclick="setCategory('Action', event)">Action & Bollywood</a></li>
+      <li><a href="#library" onclick="setCategory('Sci-Fi', event)">Sci-Fi & Animation</a></li>
+      <li><a href="#library" onclick="setCategory('Kids', event)">Kids</a></li>
+      <li><a href="#library" onclick="setCategory('My List', event)">My List</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search movies, classics..." oninput="handleSearch(this.value)" />
+      </div>
+      <div class="profile-pill">
+        <div class="profile-avatar">NH</div>
+        <span>Viewer</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured Hero Banner -->
+  <section class="hero" id="heroSection">
+    <div class="hero-backdrop" id="heroBackdrop" style="background-image:url('https://img.youtube.com/vi/3ZOV4YhquXI/maxresdefault.jpg'), url('https://img.youtube.com/vi/3ZOV4YhquXI/hqdefault.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="heroContent">
+      <div class="hero-badge">★ New Horizon Featured Presentation</div>
+      <h1 class="hero-title" id="heroTitle">Meet John Doe (1941)</h1>
+      <div class="hero-meta" id="heroMeta">
+        <span class="meta-pill gold">HD</span>
+        <span>1941</span>
+        <span>•</span>
+        <span>1h 55m</span>
+        <span>•</span>
+        <span>Classic Drama</span>
+        <span class="meta-pill">IMDb 7.7</span>
+      </div>
+      <p class="hero-desc" id="heroDesc">
+        Directed by Frank Capra. A desperate reporter fabricates a story about a man who threatens to jump off City Hall on Christmas Eve to protest social injustice—sparking an unexpected national movement.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" id="heroPlayBtn" onclick="openPlayer(0)">
+          ▶ Play Now
+        </button>
+        <button class="btn btn-glass" id="heroInfoBtn" onclick="openPlayer(0)">
+          ⓘ More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls & Filter Bar -->
+  <div class="controls-bar" id="library">
+    <h2 class="section-heading" id="libraryTitle">All Movies & Features</h2>
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" onclick="setCategory('All', event)">All</button>
+      <button class="pill" onclick="setCategory('Classic', event)">Classic Cinema</button>
+      <button class="pill" onclick="setCategory('Horror', event)">Horror & Cult</button>
+      <button class="pill" onclick="setCategory('Public Domain', event)">Public Domain</button>
+      <button class="pill" onclick="setCategory('Action', event)">Action & Bollywood</button>
+      <button class="pill" onclick="setCategory('Sci-Fi', event)">Sci-Fi & Animation</button>
+      <button class="pill" onclick="setCategory('Kids', event)">Kids & Family</button>
+      <button class="pill" onclick="setCategory('My List', event)">★ My List</button>
+    </div>
+  </div>
+
+  <!-- Movie Grid -->
+  <main class="movie-grid" id="movieGrid"></main>
+
+  <!-- Cinema Player Modal -->
+  <div class="modal-backdrop" id="playerModal" onclick="if(event.target===this) closePlayer()">
+    <div class="modal">
+      <div class="player-wrap">
+        <button class="modal-close" onclick="closePlayer()" aria-label="Close Player">✕</button>
+        <iframe id="playerFrame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="modal-info">
+        <div>
+          <h3 class="modal-title" id="modalTitle">Movie Title</h3>
+          <div class="hero-meta" id="modalMeta" style="margin-bottom:4px;"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-gold" id="modalListBtn" onclick="toggleModalList()">+ My List</button>
+          <a class="btn btn-glass" id="modalYtLink" href="#" target="_blank" rel="noopener">↗ Watch on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">
+      <span>NEW HORIZON PICTURES</span>
+    </div>
+    <div>Streaming Public Domain & Classic Cinema via YouTube • All 36 titles loaded</div>
+  </footer>
+
+  <script>
+    // All 36 YouTube links provided by user
+    const MOVIES = [
+      {
+        id: "3ZOV4YhquXI",
+        url: "https://m.youtube.com/watch?v=3ZOV4YhquXI&pp=ygUoMjAuIE1lZXQgSm9obiBEb2UgKDE5NDEpIOKAlCBGcmFuayBDYXByYQ%3D%3D",
+        title: "Meet John Doe (1941)",
+        year: "1941",
+        duration: "1h 55m",
+        genre: "Classic Drama",
+        category: "Classic",
+        badge: "FRANK CAPRA",
+        rating: "7.7",
+        desc: "A reporter (Barbara Stanwyck) writes a fake suicide note from a man named John Doe, prompting a charming drifter (Gary Cooper) to be hired to play the part, sparking a nationwide populist movement."
+      },
+      {
+        id: "vNYg4YWkp0k",
+        url: "https://m.youtube.com/watch?v=vNYg4YWkp0k&pp=ygUoQ2Fybml2YWwgb2YgU291bHMgKDE5NjIpIOKAlCBIZXJrIEhhcnZleQ%3D%3D",
+        title: "Carnival of Souls (1962)",
+        year: "1962",
+        duration: "1h 18m",
+        genre: "Cult Horror",
+        category: "Horror",
+        badge: "CULT CLASSIC",
+        rating: "7.0",
+        desc: "After surviving a drag race accident, a young woman moves to Utah and is drawn to an abandoned lakeside pavilion while haunted by a pale, ghoulish figure."
+      },
+      {
+        id: "IpDosODDwK8",
+        url: "https://m.youtube.com/watch?v=IpDosODDwK8&pp=ygU0TmlnaHQgb2YgdGhlIExpdmluZyBEZWFkICgxOTY4KSDigJQgR2VvcmdlIEEuIFJvbWVybw%3D%3D",
+        title: "Night of the Living Dead (1968)",
+        year: "1968",
+        duration: "1h 36m",
+        genre: "Iconic Horror",
+        category: "Horror",
+        badge: "GEORGE A. ROMERO",
+        rating: "7.8",
+        desc: "A ragtag group of Pennsylvanians barricade themselves in an old farmhouse to remain safe from a horde of flesh-eating ghouls that are relentlessly pursuing them."
+      },
+      {
+        id: "dOWoT5gwHkY",
+        url: "https://m.youtube.com/watch?v=dOWoT5gwHkY&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=1&pp=iAQB",
+        title: "Public Domain Spotlight #1",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Golden Age Archive",
+        category: "Public Domain",
+        badge: "ARCHIVE #1",
+        rating: "7.5",
+        desc: "Featured classic film from the New Horizon public domain vault collection."
+      },
+      {
+        id: "UTvWXh7cQB0",
+        url: "https://m.youtube.com/watch?v=UTvWXh7cQB0&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=2&pp=iAQB",
+        title: "Public Domain Spotlight #2",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Vintage Cinema",
+        category: "Public Domain",
+        badge: "ARCHIVE #2",
+        rating: "7.6",
+        desc: "Timeless public domain feature presentation curated for New Horizon Pictures."
+      },
+      {
+        id: "i8yVTqmxaSc",
+        url: "https://m.youtube.com/watch?v=i8yVTqmxaSc&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=9&pp=iAQB",
+        title: "Public Domain Spotlight #9",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Retro Feature",
+        category: "Public Domain",
+        badge: "ARCHIVE #9",
+        rating: "7.4",
+        desc: "Classic feature film preserved in the public domain collection."
+      },
+      {
+        id: "gT4M2UrDFUs",
+        url: "https://m.youtube.com/watch?v=gT4M2UrDFUs&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=21&pp=iAQB",
+        title: "Public Domain Spotlight #21",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Retro Feature",
+        category: "Public Domain",
+        badge: "ARCHIVE #21",
+        rating: "7.3",
+        desc: "Vintage public domain film streaming in high quality."
+      },
+      {
+        id: "T3bjXQkQsMw",
+        url: "https://m.youtube.com/watch?v=T3bjXQkQsMw&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=25&pp=iAQB",
+        title: "Public Domain Spotlight #25",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Retro Feature",
+        category: "Public Domain",
+        badge: "ARCHIVE #25",
+        rating: "7.2",
+        desc: "Classic public domain motion picture from the vault."
+      },
+      {
+        id: "xVgldYEoSoA",
+        url: "https://m.youtube.com/watch?v=xVgldYEoSoA&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=2&pp=iAQB",
+        title: "Masterpiece Collection #2",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Classic Drama",
+        category: "Classic",
+        badge: "MASTERPIECE",
+        rating: "7.8",
+        desc: "Acclaimed classic cinema selection from the Masterpiece Collection."
+      },
+      {
+        id: "bXe-fv-K24k",
+        url: "https://m.youtube.com/watch?v=bXe-fv-K24k&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=1&pp=iAQB",
+        title: "Masterpiece Collection #1",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Golden Era",
+        category: "Classic",
+        badge: "MASTERPIECE",
+        rating: "7.9",
+        desc: "Opening feature of the Masterpiece Collection on New Horizon Pictures."
+      },
+      {
+        id: "kgxhEq8w9xw",
+        url: "https://m.youtube.com/watch?v=kgxhEq8w9xw&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=6&pp=iAQB",
+        title: "Masterpiece Collection #6",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Vintage Drama",
+        category: "Classic",
+        badge: "MASTERPIECE",
+        rating: "7.6",
+        desc: "Timeless storytelling from the Golden Age of cinema."
+      },
+      {
+        id: "uVQaOmcgm-E",
+        url: "https://m.youtube.com/watch?v=uVQaOmcgm-E&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=12&pp=iAQB",
+        title: "Masterpiece Collection #12",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Vintage Vault",
+        category: "Classic",
+        badge: "MASTERPIECE",
+        rating: "7.5",
+        desc: "Curated classic feature presentation."
+      },
+      {
+        id: "yE_dS6GMR1U",
+        url: "https://m.youtube.com/watch?v=yE_dS6GMR1U&pp=ygUXbW92aWVzIGluIHB1YmxpYyBkb21haW4%3D",
+        title: "Movies in Public Domain",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain",
+        category: "Public Domain",
+        badge: "FREE CLASSIC",
+        rating: "7.4",
+        desc: "Celebrated public domain full-length movie presentation."
+      },
+      {
+        id: "Z7c_dzk1Mik",
+        url: "https://m.youtube.com/watch?v=Z7c_dzk1Mik&pp=ygUgbW92aWVzIGluIHB1YmxpYyBkb21haW4gZ2FuZ3N0ZXI%3D",
+        title: "Gangster Noir Classic",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Crime & Gangster",
+        category: "Classic",
+        badge: "NOIR",
+        rating: "7.5",
+        desc: "Hard-boiled public domain gangster film from the crime vault."
+      },
+      {
+        id: "i8TIPVIFmPY",
+        url: "https://m.youtube.com/watch?v=i8TIPVIFmPY",
+        title: "Horizon Classic Feature",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Classic Spotlight",
+        category: "Classic",
+        badge: "FEATURED",
+        rating: "7.3",
+        desc: "Handpicked classic cinema feature streaming now."
+      },
+      {
+        id: "PR4ScfUhO8U",
+        url: "https://m.youtube.com/watch?v=PR4ScfUhO8U&list=PLo8wWfLnxpAeN4gPK9oTYPhKxsaYlqGwx&index=1&pp=iAQB",
+        title: "Retro Cinema Series #1",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Retro Archive",
+        category: "Public Domain",
+        badge: "SERIES #1",
+        rating: "7.4",
+        desc: "Opening installment of the Retro Cinema Series."
+      },
+      {
+        id: "-gw8Do-p7Ek",
+        url: "https://m.youtube.com/watch?v=-gw8Do-p7Ek",
+        title: "Midnight Noir Feature",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Mystery & Noir",
+        category: "Classic",
+        badge: "NOIR",
+        rating: "7.2",
+        desc: "Atmospheric mystery classic from the New Horizon archive."
+      },
+      {
+        id: "sq332B26oLY",
+        url: "https://m.youtube.com/watch?v=sq332B26oLY",
+        title: "Golden Age Adventure",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Adventure",
+        category: "Classic",
+        badge: "ADVENTURE",
+        rating: "7.3",
+        desc: "Classic adventure motion picture."
+      },
+      {
+        id: "7YkiBw6ZZBY",
+        url: "https://m.youtube.com/watch?v=7YkiBw6ZZBY",
+        title: "Silver Screen Story",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Drama",
+        category: "Classic",
+        badge: "CLASSIC",
+        rating: "7.1",
+        desc: "Silver screen drama presentation."
+      },
+      {
+        id: "dStE0e8DeM4",
+        url: "https://m.youtube.com/watch?v=dStE0e8DeM4",
+        title: "Old Hollywood Spotlight",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Vintage Feature",
+        category: "Public Domain",
+        badge: "VINTAGE",
+        rating: "7.2",
+        desc: "Classic old Hollywood film presentation."
+      },
+      {
+        id: "sU6wC6FC72U",
+        url: "https://m.youtube.com/watch?v=sU6wC6FC72U",
+        title: "Monochrome Masterpiece",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Classic Drama",
+        category: "Classic",
+        badge: "B&W CLASSIC",
+        rating: "7.5",
+        desc: "Striking monochrome cinema classic."
+      },
+      {
+        id: "jvVg8sj6jNA",
+        url: "https://m.youtube.com/watch?v=jvVg8sj6jNA",
+        title: "Retro Suspense",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Thriller",
+        category: "Horror",
+        badge: "SUSPENSE",
+        rating: "7.3",
+        desc: "Edge-of-your-seat vintage suspense film."
+      },
+      {
+        id: "11h20KZIQl0",
+        url: "https://m.youtube.com/watch?v=11h20KZIQl0",
+        title: "Timeless Action Classic",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Action & Adventure",
+        category: "Action",
+        badge: "ACTION",
+        rating: "7.1",
+        desc: "High-energy vintage action feature."
+      },
+      {
+        id: "U9kHFueuZos",
+        url: "https://m.youtube.com/watch?v=U9kHFueuZos",
+        title: "Frontier Western Classic",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Western",
+        category: "Classic",
+        badge: "WESTERN",
+        rating: "7.2",
+        desc: "Classic frontier western from the public domain vault."
+      },
+      {
+        id: "okl_uBgpajU",
+        url: "https://m.youtube.com/watch?v=okl_uBgpajU",
+        title: "The Golden Vault",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Classic Feature",
+        category: "Public Domain",
+        badge: "VAULT",
+        rating: "7.4",
+        desc: "Restored public domain gem."
+      },
+      {
+        id: "lwrEQg33ljg",
+        url: "https://m.youtube.com/watch?v=lwrEQg33ljg",
+        title: "Archive Special",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Archive Gem",
+        category: "Public Domain",
+        badge: "SPECIAL",
+        rating: "7.2",
+        desc: "Special archive presentation."
+      },
+      {
+        id: "UC89LKqUQ7I",
+        url: "https://m.youtube.com/watch?v=UC89LKqUQ7I",
+        title: "Cinema Classics Feature",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Classic Drama",
+        category: "Classic",
+        badge: "CLASSICS",
+        rating: "7.3",
+        desc: "New Horizon Pictures classic spotlight."
+      },
+      {
+        id: "5xe2RxIbOps",
+        url: "https://m.youtube.com/watch?v=5xe2RxIbOps",
+        title: "Vintage Drama Feature",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Public Domain Drama",
+        category: "Public Domain",
+        badge: "DRAMA",
+        rating: "7.1",
+        desc: "Vintage drama feature film."
+      },
+      {
+        id: "VMgzQjsNqzk",
+        url: "https://m.youtube.com/watch?v=VMgzQjsNqzk&pp=ygUYbXVnaGFsIGUgYXphbSBmdWxsIG1vdmll0gcJCS8MAYcqIYzv",
+        title: "Mughal-e-Azam",
+        year: "1960",
+        duration: "2h 57m",
+        genre: "Epic Historical",
+        category: "Action",
+        badge: "BOLLYWOOD EPIC",
+        rating: "8.1",
+        desc: "A timeless Indian historical epic depicting the love story of Prince Salim (Dilip Kumar) and court dancer Anarkali (Madhubala) against Emperor Akbar's royal decree."
+      },
+      {
+        id: "dweyaU3nWEI",
+        url: "https://m.youtube.com/watch?v=dweyaU3nWEI",
+        title: "Classic Bollywood Spotlight",
+        year: "Classic",
+        duration: "Full Film",
+        genre: "Indian Cinema",
+        category: "Action",
+        badge: "BOLLYWOOD",
+        rating: "7.6",
+        desc: "Beloved classic Indian cinema presentation."
+      },
+      {
+        id: "uP6bB-OOnSM",
+        url: "https://m.youtube.com/watch?v=uP6bB-OOnSM&t=80s&pp=ygUMc2hvbGF5IG1vdmll",
+        title: "Sholay (1975)",
+        year: "1975",
+        duration: "3h 24m",
+        genre: "Action / Adventure",
+        category: "Action",
+        badge: "ALL-TIME HIT",
+        rating: "8.1",
+        desc: "After a former police officer hires two fearless outlaws (Amitabh Bachchan & Dharmendra) to capture the ruthless bandit Gabbar Singh, unforgettable action and friendship unfold."
+      },
+      {
+        id: "3easnWEGMvw",
+        url: "https://m.youtube.com/watch?v=3easnWEGMvw&pp=ygULS2lkcyBtb3ZpZXPSBwkJLwwBhyohjO8%3D",
+        title: "Kids Movie Feature",
+        year: "Family",
+        duration: "Full Movie",
+        genre: "Kids & Family",
+        category: "Kids",
+        badge: "KIDS",
+        rating: "7.5",
+        desc: "Fun-filled family and kids movie streaming for all ages."
+      },
+      {
+        id: "HfEVEGf1A8Q",
+        url: "https://m.youtube.com/watch?v=HfEVEGf1A8Q&pp=ygULS2lkcyBtb3ZpZXM%3D",
+        title: "Family Kids Adventure",
+        year: "Family",
+        duration: "Full Movie",
+        genre: "Kids Animation",
+        category: "Kids",
+        badge: "FAMILY",
+        rating: "7.4",
+        desc: "Delightful kids adventure film presentation."
+      },
+      {
+        id: "hcAchkiY4wo",
+        url: "https://m.youtube.com/watch?v=hcAchkiY4wo&pp=ygUJRGMgbW92aWVz",
+        title: "DC Superhero Feature",
+        year: "Animated",
+        duration: "Full Movie",
+        genre: "DC / Superhero",
+        category: "Sci-Fi",
+        badge: "DC UNIVERSE",
+        rating: "7.8",
+        desc: "Action-packed DC animated superhero full movie."
+      },
+      {
+        id: "CLZJI1673Sg",
+        url: "https://m.youtube.com/watch?v=CLZJI1673Sg&pp=ygUSc2NpIGZpIGZ1bGwgbW92aWVz",
+        title: "Sci-Fi Full Movie",
+        year: "Sci-Fi",
+        duration: "Full Movie",
+        genre: "Sci-Fi & Fantasy",
+        category: "Sci-Fi",
+        badge: "SCI-FI",
+        rating: "7.3",
+        desc: "Mind-bending science fiction full feature film."
+      },
+      {
+        id: "E7sUYWVD8Fw",
+        url: "https://m.youtube.com/watch?v=E7sUYWVD8Fw&pp=ygUUYW5pbWF0ZWQgZnVsbCBtb3ZpZXM%3D",
+        title: "Animated Full Movie",
+        year: "Animation",
+        duration: "Full Movie",
+        genre: "Animated Feature",
+        category: "Sci-Fi",
+        badge: "ANIMATED",
+        rating: "7.6",
+        desc: "Full-length animated feature film showcase."
+      }
+    ];
+
+    let currentCategory = 'All';
+    let currentSearch = '';
+    let activeMovieIndex = 0;
+    let myList = JSON.parse(localStorage.getItem('nh_my_list') || '[]');
+
+    function saveList() {
+      localStorage.setItem('nh_my_list', JSON.stringify(myList));
+    }
+
+    function isInList(id) {
+      return myList.includes(id);
+    }
+
+    function toggleList(id, event) {
+      if (event) event.stopPropagation();
+      if (isInList(id)) {
+        myList = myList.filter(item => item !== id);
+      } else {
+        myList.push(id);
+      }
+      saveList();
+      renderGrid();
+      updateModalListBtn();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('movieGrid');
+      let filtered = MOVIES.filter(m => {
+        const catMatch = currentCategory === 'All' ||
+          (currentCategory === 'My List' ? isInList(m.id) : m.category === currentCategory);
+        const q = currentSearch.trim().toLowerCase();
+        const searchMatch = !q ||
+          m.title.toLowerCase().includes(q) ||
+          m.genre.toLowerCase().includes(q) ||
+          m.desc.toLowerCase().includes(q);
+        return catMatch && searchMatch;
+      });
+
+      const titleEl = document.getElementById('libraryTitle');
+      if (currentCategory === 'All' && !currentSearch) {
+        titleEl.textContent = `All Movies & Features (${MOVIES.length})`;
+      } else if (currentCategory === 'My List') {
+        titleEl.textContent = `★ My List (${filtered.length})`;
+      } else {
+        titleEl.textContent = `${currentCategory} Selection (${filtered.length})`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+            <h3 style="font-family:Cinzel,serif; color:var(--gold); margin-bottom:10px;">No Titles Found</h3>
+            <p>Try switching categories or clearing your search / adding titles to My List.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(movie => {
+        const realIndex = MOVIES.findIndex(m => m.id === movie.id);
+        const inList = isInList(movie.id);
+        return `
+          <article class="card" onclick="openPlayer(${realIndex})">
+            <div class="thumb-wrap">
+              <img
+                src="https://img.youtube.com/vi/${movie.id}/hqdefault.jpg"
+                alt="${movie.title}"
+                loading="lazy"
+                onerror="this.src='https://img.youtube.com/vi/${movie.id}/0.jpg'"
+              />
+              <div class="thumb-gradient"></div>
+              <span class="card-badge">${movie.badge}</span>
+              <button
+                class="list-btn ${inList ? 'in-list' : ''}"
+                title="${inList ? 'Remove from My List' : 'Add to My List'}"
+                onclick="toggleList('${movie.id}', event)"
+              >${inList ? '✓' : '+'}</button>
+              <div class="play-overlay">
+                <div class="play-circle">▶</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${movie.title}</div>
+              <div class="card-meta">
+                <span class="card-genre">${movie.genre}</span>
+                <span>${movie.year}</span>
+              </div>
+              <div class="card-meta" style="margin-top:2px;">
+                <span>★ ${movie.rating}</span>
+                <span>${movie.duration}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat, event) {
+      if (event) event.preventDefault();
+      currentCategory = cat;
+      // Update active pill
+      document.querySelectorAll('.pill').forEach(p => {
+        p.classList.toggle('active', p.textContent.trim().replace('★ ', '') === (cat === 'All' ? 'All' : cat === 'Classic' ? 'Classic Cinema' : cat === 'Horror' ? 'Horror & Cult' : cat === 'Public Domain' ? 'Public Domain' : cat === 'Action' ? 'Action & Bollywood' : cat === 'Sci-Fi' ? 'Sci-Fi & Animation' : cat === 'Kids' ? 'Kids & Family' : 'My List'));
+      });
+      renderGrid();
+      if (event) {
+        document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function handleSearch(val) {
+      currentSearch = val;
+      renderGrid();
+    }
+
+    function resetView(event) {
+      if (event) event.preventDefault();
+      currentCategory = 'All';
+      currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPlayer(index) {
+      activeMovieIndex = index;
+      const movie = MOVIES[index];
+      const modal = document.getElementById('playerModal');
+      const frame = document.getElementById('playerFrame');
+
+      // Extract YouTube ID & embed
+      frame.src = `https://www.youtube-nocookie.com/embed/${movie.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+
+      document.getElementById('modalTitle').textContent = movie.title;
+      document.getElementById('modalMeta').innerHTML = `
+        <span class="meta-pill gold">${movie.badge}</span>
+        <span>${movie.year}</span>
+        <span>•</span>
+        <span>${movie.duration}</span>
+        <span>•</span>
+        <span>${movie.genre}</span>
+        <span class="meta-pill">★ ${movie.rating}</span>
+      `;
+      document.getElementById('modalDesc').textContent = movie.desc;
+      document.getElementById('modalYtLink').href = movie.url.replace('m.youtube.com', 'www.youtube.com');
+      updateModalListBtn();
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalListBtn() {
+      const movie = MOVIES[activeMovieIndex];
+      if (!movie) return;
+      const btn = document.getElementById('modalListBtn');
+      const inList = isInList(movie.id);
+      btn.textContent = inList ? '✓ In My List' : '+ My List';
+    }
+
+    function toggleModalList() {
+      const movie = MOVIES[activeMovieIndex];
+      if (!movie) return;
+      toggleList(movie.id);
+    }
+
+    function closePlayer() {
+      const modal = document.getElementById('playerModal');
+      const frame = document.getElementById('playerFrame');
+      modal.classList.remove('open');
+      frame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePlayer();
+    });
+
+    // Initialize
+    renderGrid();
+  </script>
+</body>
+</html>
