@@ -101,14 +101,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
       transition: color 0.2s ease;
       white-space: nowrap;
@@ -545,7 +545,14 @@
       background: #000;
     }
 
-    .player-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+    .player-wrap iframe,
+    .player-wrap video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #000;
+    }
 
     .modal-close {
       position: absolute;
@@ -920,10 +927,11 @@
 
     <ul class="nav-links">
       <li><a href="#" class="active" onclick="setCategory('All', event)">Home</a></li>
+      <li><a href="#library" onclick="setCategory('Popeye', event)">Popeye (18)</a></li>
       <li><a href="#library" onclick="setCategory('Classic', event)">Classics</a></li>
       <li><a href="#library" onclick="setCategory('Horror', event)">Horror & Cult</a></li>
       <li><a href="#library" onclick="setCategory('Action', event)">Action & Bollywood</a></li>
-      <li><a href="#library" onclick="setCategory('Sci-Fi', event)">Sci-Fi & Animation</a></li>
+      <li><a href="#library" onclick="setCategory('Sci-Fi', event)">Sci-Fi</a></li>
       <li><a href="#library" onclick="setCategory('Kids', event)">Kids</a></li>
       <li><a href="#library" onclick="setCategory('My List', event)">My List</a></li>
     </ul>
@@ -934,7 +942,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="Search movies, classics..." oninput="handleSearch(this.value)" />
+        <input type="text" id="searchInput" placeholder="Search movies, Popeye..." oninput="handleSearch(this.value)" />
       </div>
       <div class="profile-pill">
         <div class="profile-avatar">NH</div>
@@ -960,11 +968,11 @@
         <span class="meta-pill">★ 5.7</span>
       </div>
       <p class="hero-desc" id="heroDesc">
-        After the Civil War, Frank and Jesse James return to Missouri and embark on a daring outlaw campaign while Allan Pinkerton's detectives close in. Starring Rob Lowe and Bill Paxton.
+        After the Civil War, Frank and Jesse James return to Missouri and launch a daring outlaw spree while Pinkerton detectives hunt them down. Plus: 18 classic Popeye the Sailor cartoons now streaming from Internet Archive.
       </p>
       <div class="hero-actions">
-        <button class="btn btn-gold" onclick="openPlayer(0)">▶ Play Now</button>
-        <a class="btn btn-glass" href="#library">ⓘ Browse All Films</a>
+        <button class="btn btn-gold" onclick="openPlayer(0)">▶ Play Featured</button>
+        <button class="btn btn-glass" onclick="setCategory('Popeye', event)">⚓ Watch Popeye (1–18)</button>
       </div>
     </div>
   </section>
@@ -974,6 +982,7 @@
     <h2 class="section-heading" id="libraryTitle">All Movies & Features</h2>
     <div class="filter-pills" id="filterPills">
       <button class="pill active" onclick="setCategory('All', event)">All</button>
+      <button class="pill" onclick="setCategory('Popeye', event)">⚓ Popeye (18)</button>
       <button class="pill" onclick="setCategory('Classic', event)">Classic Cinema</button>
       <button class="pill" onclick="setCategory('Horror', event)">Horror & Cult</button>
       <button class="pill" onclick="setCategory('Public Domain', event)">Public Domain</button>
@@ -993,6 +1002,7 @@
       <div class="player-wrap">
         <button class="modal-close" onclick="closePlayer()" aria-label="Close Player">✕</button>
         <iframe id="playerFrame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <video id="archivePlayer" controls playsinline style="display:none;"></video>
       </div>
       <div class="modal-info">
         <div>
@@ -1002,7 +1012,7 @@
         </div>
         <div class="modal-actions">
           <button class="btn btn-gold" id="modalListBtn" onclick="toggleModalList()">+ My List</button>
-          <a class="btn btn-glass" id="modalYtLink" href="#" target="_blank" rel="noopener">↗ Watch on YouTube</a>
+          <a class="btn btn-glass" id="modalYtLink" href="#" target="_blank" rel="noopener">↗ Open Source</a>
         </div>
       </div>
     </div>
@@ -1020,7 +1030,7 @@
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie Consent">
     <div class="cookie-text">
       <strong>🍪 Cookie & Privacy Notice</strong>
-      New Horizon Pictures uses essential storage (localStorage) to remember your watchlist and consent preferences. Embedded YouTube videos may set third-party cookies when played. Read our
+      New Horizon Pictures uses essential storage (localStorage) to remember your watchlist and consent preferences. Embedded YouTube and Internet Archive players may set third-party cookies when played. Read our
       <button type="button" onclick="openPolicy('cookies')">Cookie Policy</button>.
     </div>
     <div class="cookie-actions">
@@ -1040,7 +1050,7 @@
           NEW HORIZON PICTURES
         </div>
         <p>
-          Your streaming destination for classic cinema, cult horror, public domain features, Bollywood classics, and family animation. Powered by official YouTube embeds.
+          Your streaming destination for classic cinema, cult horror, public domain features, Bollywood classics, Popeye cartoons, and family animation. Powered by YouTube & Internet Archive embeds.
         </p>
       </div>
 
@@ -1048,9 +1058,9 @@
         <h4>Browse</h4>
         <ul>
           <li><a href="#" onclick="setCategory('All', event)">All Movies</a></li>
+          <li><a href="#" onclick="setCategory('Popeye', event)">Popeye Volume 3 (1–18)</a></li>
           <li><a href="#" onclick="setCategory('Classic', event)">Classic Cinema</a></li>
           <li><a href="#" onclick="setCategory('Horror', event)">Horror & Cult</a></li>
-          <li><a href="#" onclick="setCategory('Action', event)">Action & Bollywood</a></li>
           <li><a href="#" onclick="setCategory('Kids', event)">Kids & Family</a></li>
         </ul>
       </div>
@@ -1079,8 +1089,8 @@
       <div class="copyright-left">
         <div class="c-ring" title="Copyright">C</div>
         <div class="copyright-text">
-          <strong>© <span id="copyrightYear">2026</span> New Horizon Pictures. All Rights Reserved.</strong>
-          <span>All trademarks, logos, and film titles are the property of their respective owners.</span>
+          <strong>© <span id="copyrightYear">2026</span> New Horizon Pictures. Site concept, branding & curation.</strong>
+          <span>AI-assisted design/code; all film titles, videos, thumbnails, and trademarks belong to their respective owners.</span>
         </div>
       </div>
 
@@ -1096,17 +1106,18 @@
     </div>
 
     <p class="legal-disclaimer">
-      Notice: New Horizon Pictures is a front-end streaming showcase interface. All videos are embedded directly from YouTube via its official embed player; no video files are hosted on this website. Titles that are not in the public domain remain the intellectual property of their respective copyright holders. To request removal of an embedded link, please use the Copyright / DMCA policy section. Cookie consent choices are stored locally in your browser.
+      Notice: New Horizon Pictures is a front-end streaming showcase interface. Videos are embedded from YouTube or linked/played from Internet Archive via their public URLs; no video files are hosted on this website. Titles that are not in the public domain remain the intellectual property of their respective copyright holders. To request removal of an embedded link, please use the Copyright / DMCA policy section.
     </p>
   </footer>
 
   <script>
     // ============================================================
-    // 45 UNIQUE MOVIES (deduplicated from both of your lists)
+    // YOUTUBE + ARCHIVE.ORG MOVIE LIBRARY
     // ============================================================
-    const MOVIES = [
+    const BASE_MOVIES = [
       {
         id: "u4PKVGDGkps",
+        source: "youtube",
         title: "Frank and Jesse (1994)",
         year: "1994",
         duration: "1h 45m",
@@ -1118,6 +1129,7 @@
       },
       {
         id: "3ZOV4YhquXI",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=3ZOV4YhquXI&pp=ygUoMjAuIE1lZXQgSm9obiBEb2UgKDE5NDEpIOKAlCBGcmFuayBDYXByYQ%3D%3D",
         title: "Meet John Doe (1941)",
         year: "1941",
@@ -1130,6 +1142,7 @@
       },
       {
         id: "vNYg4YWkp0k",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=vNYg4YWkp0k&pp=ygUoQ2Fybml2YWwgb2YgU291bHMgKDE5NjIpIOKAlCBIZXJrIEhhcnZleQ%3D%3D",
         title: "Carnival of Souls (1962)",
         year: "1962",
@@ -1142,6 +1155,7 @@
       },
       {
         id: "IpDosODDwK8",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=IpDosODDwK8&pp=ygU0TmlnaHQgb2YgdGhlIExpdmluZyBEZWFkICgxOTY4KSDigJQgR2VvcmdlIEEuIFJvbWVybw%3D%3D",
         title: "Night of the Living Dead (1968)",
         year: "1968",
@@ -1154,6 +1168,7 @@
       },
       {
         id: "dOWoT5gwHkY",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=dOWoT5gwHkY&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=1&pp=iAQB",
         title: "Public Domain Spotlight #1",
         year: "Classic",
@@ -1166,6 +1181,7 @@
       },
       {
         id: "UTvWXh7cQB0",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=UTvWXh7cQB0&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=2&pp=iAQB",
         title: "Public Domain Spotlight #2",
         year: "Classic",
@@ -1178,6 +1194,7 @@
       },
       {
         id: "i8yVTqmxaSc",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=i8yVTqmxaSc&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=9&pp=iAQB",
         title: "Public Domain Spotlight #9",
         year: "Classic",
@@ -1190,6 +1207,7 @@
       },
       {
         id: "gT4M2UrDFUs",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=gT4M2UrDFUs&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=21&pp=iAQB",
         title: "Public Domain Spotlight #21",
         year: "Classic",
@@ -1202,6 +1220,7 @@
       },
       {
         id: "T3bjXQkQsMw",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=T3bjXQkQsMw&list=PL-PEP3oDTy0boKsCSaMMAa7ZLQSs5mFF1&index=25&pp=iAQB",
         title: "Public Domain Spotlight #25",
         year: "Classic",
@@ -1214,6 +1233,7 @@
       },
       {
         id: "xVgldYEoSoA",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=xVgldYEoSoA&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=2&pp=iAQB",
         title: "Masterpiece Collection #2",
         year: "Classic",
@@ -1226,6 +1246,7 @@
       },
       {
         id: "bXe-fv-K24k",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=bXe-fv-K24k&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=1&pp=iAQB",
         title: "Masterpiece Collection #1",
         year: "Classic",
@@ -1238,6 +1259,7 @@
       },
       {
         id: "kgxhEq8w9xw",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=kgxhEq8w9xw&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=6&pp=iAQB",
         title: "Masterpiece Collection #6",
         year: "Classic",
@@ -1250,6 +1272,7 @@
       },
       {
         id: "uVQaOmcgm-E",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=uVQaOmcgm-E&list=PLZHibZH3Ijw15EAfdZYB0sQzUxuGrVXTi&index=12&pp=iAQB",
         title: "Masterpiece Collection #12",
         year: "Classic",
@@ -1262,6 +1285,7 @@
       },
       {
         id: "yE_dS6GMR1U",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=yE_dS6GMR1U&pp=ygUXbW92aWVzIGluIHB1YmxpYyBkb21haW4%3D",
         title: "Movies in Public Domain",
         year: "Classic",
@@ -1274,6 +1298,7 @@
       },
       {
         id: "Z7c_dzk1Mik",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=Z7c_dzk1Mik&pp=ygUgbW92aWVzIGluIHB1YmxpYyBkb21haW4gZ2FuZ3N0ZXI%3D",
         title: "Gangster Noir Classic",
         year: "Classic",
@@ -1286,6 +1311,7 @@
       },
       {
         id: "i8TIPVIFmPY",
+        source: "youtube",
         title: "Horizon Classic Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1297,6 +1323,7 @@
       },
       {
         id: "PR4ScfUhO8U",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=PR4ScfUhO8U&list=PLo8wWfLnxpAeN4gPK9oTYPhKxsaYlqGwx&index=1&pp=iAQB",
         title: "Retro Cinema Series #1",
         year: "Classic",
@@ -1309,6 +1336,7 @@
       },
       {
         id: "-gw8Do-p7Ek",
+        source: "youtube",
         title: "Midnight Noir Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1320,6 +1348,7 @@
       },
       {
         id: "sq332B26oLY",
+        source: "youtube",
         title: "Golden Age Adventure",
         year: "Classic",
         duration: "Full Film",
@@ -1331,6 +1360,7 @@
       },
       {
         id: "7YkiBw6ZZBY",
+        source: "youtube",
         title: "Silver Screen Story",
         year: "Classic",
         duration: "Full Film",
@@ -1342,6 +1372,7 @@
       },
       {
         id: "dStE0e8DeM4",
+        source: "youtube",
         title: "Old Hollywood Spotlight",
         year: "Classic",
         duration: "Full Film",
@@ -1353,6 +1384,7 @@
       },
       {
         id: "sU6wC6FC72U",
+        source: "youtube",
         title: "Monochrome Masterpiece",
         year: "Classic",
         duration: "Full Film",
@@ -1364,6 +1396,7 @@
       },
       {
         id: "jvVg8sj6jNA",
+        source: "youtube",
         title: "Retro Suspense",
         year: "Classic",
         duration: "Full Film",
@@ -1375,6 +1408,7 @@
       },
       {
         id: "11h20KZIQl0",
+        source: "youtube",
         title: "Timeless Action Classic",
         year: "Classic",
         duration: "Full Film",
@@ -1386,6 +1420,7 @@
       },
       {
         id: "U9kHFueuZos",
+        source: "youtube",
         title: "Frontier Western Classic",
         year: "Classic",
         duration: "Full Film",
@@ -1397,6 +1432,7 @@
       },
       {
         id: "okl_uBgpajU",
+        source: "youtube",
         title: "The Golden Vault",
         year: "Classic",
         duration: "Full Film",
@@ -1408,6 +1444,7 @@
       },
       {
         id: "lwrEQg33ljg",
+        source: "youtube",
         title: "Archive Special",
         year: "Classic",
         duration: "Full Film",
@@ -1419,6 +1456,7 @@
       },
       {
         id: "UC89LKqUQ7I",
+        source: "youtube",
         title: "Cinema Classics Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1430,6 +1468,7 @@
       },
       {
         id: "5xe2RxIbOps",
+        source: "youtube",
         title: "Vintage Drama Feature",
         year: "Classic",
         duration: "Full Film",
@@ -1441,6 +1480,7 @@
       },
       {
         id: "VMgzQjsNqzk",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=VMgzQjsNqzk&pp=ygUYbXVnaGFsIGUgYXphbSBmdWxsIG1vdmll0gcJCS8MAYcqIYzv",
         title: "Mughal-e-Azam (1960)",
         year: "1960",
@@ -1453,6 +1493,7 @@
       },
       {
         id: "dweyaU3nWEI",
+        source: "youtube",
         title: "Classic Bollywood Spotlight",
         year: "Classic",
         duration: "Full Film",
@@ -1464,6 +1505,7 @@
       },
       {
         id: "uP6bB-OOnSM",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=uP6bB-OOnSM&t=80s&pp=ygUMc2hvbGF5IG1vdmll",
         title: "Sholay (1975)",
         year: "1975",
@@ -1476,6 +1518,7 @@
       },
       {
         id: "3easnWEGMvw",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=3easnWEGMvw&pp=ygULS2lkcyBtb3ZpZXPSBwkJLwwBhyohjO8%3D",
         title: "Kids Movie Feature",
         year: "Family",
@@ -1488,6 +1531,7 @@
       },
       {
         id: "HfEVEGf1A8Q",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=HfEVEGf1A8Q&pp=ygULS2lkcyBtb3ZpZXM%3D",
         title: "Family Kids Adventure",
         year: "Family",
@@ -1500,6 +1544,7 @@
       },
       {
         id: "hcAchkiY4wo",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=hcAchkiY4wo&pp=ygUJRGMgbW92aWVz",
         title: "DC Superhero Feature",
         year: "Animated",
@@ -1512,6 +1557,7 @@
       },
       {
         id: "CLZJI1673Sg",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=CLZJI1673Sg&pp=ygUSc2NpIGZpIGZ1bGwgbW92aWVz",
         title: "Sci-Fi Full Movie",
         year: "Sci-Fi",
@@ -1524,6 +1570,7 @@
       },
       {
         id: "E7sUYWVD8Fw",
+        source: "youtube",
         url: "https://m.youtube.com/watch?v=E7sUYWVD8Fw&pp=ygUUYW5pbWF0ZWQgZnVsbCBtb3ZpZXM%3D",
         title: "Animated Full Movie",
         year: "Animation",
@@ -1534,104 +1581,45 @@
         rating: "7.6",
         desc: "Full-length animated feature film showcase."
       },
-      // Bottom new links — auto title fetched when online
-      {
-        id: "rzQNLGIb6wI",
-        title: "Horizon Vault Feature #38",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #38",
-        rating: "7.4",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "K2AUo8ShkNg",
-        title: "Horizon Vault Feature #39",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #39",
-        rating: "7.3",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "gO16NAvdH3U",
-        title: "Horizon Vault Feature #40",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #40",
-        rating: "7.4",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "YTUweaAqaiM",
-        title: "Horizon Vault Feature #41",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #41",
-        rating: "7.2",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "4qMEl5R-LMI",
-        title: "Horizon Vault Feature #42",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #42",
-        rating: "7.3",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "m9UKyhbsT9U",
-        title: "Horizon Vault Feature #43",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #43",
-        rating: "7.2",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "zNs7Mqe7Z0A",
-        title: "Horizon Vault Feature #44",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #44",
-        rating: "7.5",
-        desc: "Newly added Horizon Vault feature presentation."
-      },
-      {
-        id: "n1afpoOYXSw",
-        title: "Horizon Vault Feature #45",
-        autoTitle: true,
-        year: "Classic",
-        duration: "Full Film",
-        genre: "Public Domain Vault",
-        category: "Public Domain",
-        badge: "VAULT #45",
-        rating: "7.4",
-        desc: "Newly added Horizon Vault feature presentation."
-      }
+      // Bottom new YouTube links
+      { id: "rzQNLGIb6wI", source: "youtube", title: "Horizon Vault Feature #38", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #38", rating: "7.4", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "K2AUo8ShkNg", source: "youtube", title: "Horizon Vault Feature #39", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #39", rating: "7.3", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "gO16NAvdH3U", source: "youtube", title: "Horizon Vault Feature #40", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #40", rating: "7.4", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "YTUweaAqaiM", source: "youtube", title: "Horizon Vault Feature #41", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #41", rating: "7.2", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "4qMEl5R-LMI", source: "youtube", title: "Horizon Vault Feature #42", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #42", rating: "7.3", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "m9UKyhbsT9U", source: "youtube", title: "Horizon Vault Feature #43", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #43", rating: "7.2", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "zNs7Mqe7Z0A", source: "youtube", title: "Horizon Vault Feature #44", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #44", rating: "7.5", desc: "Newly added Horizon Vault feature presentation." },
+      { id: "n1afpoOYXSw", source: "youtube", title: "Horizon Vault Feature #45", autoTitle: true, year: "Classic", duration: "Full Film", genre: "Public Domain Vault", category: "Public Domain", badge: "VAULT #45", rating: "7.4", desc: "Newly added Horizon Vault feature presentation." }
     ];
+
+    // ============================================================
+    // GENERATE POPEYE VOLUME 3 EPISODES 01–18 FROM INTERNET ARCHIVE
+    // Pattern: 883929692507_Title_02_01.mp4 ... _18.mp4
+    // ============================================================
+    const POPEYE_EPISODES = Array.from({ length: 18 }, (_, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const fileName = `883929692507_Title_02_${num}.mp4`;
+      return {
+        id: `ia-popeye-${num}`,
+        source: "archive",
+        archiveId: "PopeyetheSailorVolume3",
+        fileName: fileName,
+        videoUrl: `https://archive.org/download/PopeyetheSailorVolume3/${fileName}`,
+        detailsUrl: `https://archive.org/details/PopeyetheSailorVolume3/${fileName}`,
+        thumb: "https://archive.org/services/img/PopeyetheSailorVolume3",
+        title: `Popeye the Sailor: Vol. 3 — Episode ${idx + 1}`,
+        year: "Classic Cartoon",
+        duration: "Episode",
+        genre: "Popeye Cartoons",
+        category: "Popeye",
+        badge: `POPEYE EP ${num}`,
+        rating: "8.0",
+        desc: `Episode ${idx + 1} of 18 from Popeye the Sailor Volume 3 (file: ${fileName}), streamed directly from the Internet Archive public collection.`
+      };
+    });
+
+    // Combine YouTube + Popeye (18) -> 63 titles total
+    const MOVIES = [...BASE_MOVIES, ...POPEYE_EPISODES];
 
     let currentCategory = 'All';
     let currentSearch = '';
@@ -1668,6 +1656,11 @@
       updateModalListBtn();
     }
 
+    function getThumb(movie) {
+      if (movie.thumb) return movie.thumb;
+      return `https://img.youtube.com/vi/${movie.id}/hqdefault.jpg`;
+    }
+
     function renderGrid() {
       const grid = document.getElementById('movieGrid');
       const filtered = MOVIES.filter(m => {
@@ -1684,6 +1677,8 @@
       const titleEl = document.getElementById('libraryTitle');
       if (currentCategory === 'All' && !currentSearch) {
         titleEl.textContent = `All Movies & Features (${MOVIES.length})`;
+      } else if (currentCategory === 'Popeye') {
+        titleEl.textContent = `⚓ Popeye the Sailor: Volume 3 — Episodes 1–18 (${filtered.length})`;
       } else if (currentCategory === 'My List') {
         titleEl.textContent = `★ My List (${filtered.length})`;
       } else {
@@ -1703,14 +1698,15 @@
       grid.innerHTML = filtered.map(movie => {
         const realIndex = MOVIES.findIndex(m => m.id === movie.id);
         const inList = isInList(movie.id);
+        const thumbUrl = getThumb(movie);
         return `
           <article class="card" onclick="openPlayer(${realIndex})">
             <div class="thumb-wrap">
               <img
-                src="https://img.youtube.com/vi/${movie.id}/hqdefault.jpg"
+                src="${thumbUrl}"
                 alt="${esc(movie.title)}"
                 loading="lazy"
-                onerror="this.src='https://img.youtube.com/vi/${movie.id}/0.jpg'"
+                onerror="this.src='https://archive.org/services/img/PopeyetheSailorVolume3'"
               />
               <div class="thumb-gradient"></div>
               <span class="card-badge">${esc(movie.badge)}</span>
@@ -1743,11 +1739,12 @@
       if (event) event.preventDefault();
       currentCategory = cat;
       document.querySelectorAll('.pill').forEach(p => {
-        const label = p.textContent.trim().replace('★ ', '');
+        const label = p.textContent.trim().replace('★ ', '').replace('⚓ ', '');
         const map = {
-          'All': 'All', 'Classic Cinema': 'Classic', 'Horror & Cult': 'Horror',
-          'Public Domain': 'Public Domain', 'Action & Bollywood': 'Action',
-          'Sci-Fi & Animation': 'Sci-Fi', 'Kids & Family': 'Kids', 'My List': 'My List'
+          'All': 'All', 'Popeye (18)': 'Popeye', 'Classic Cinema': 'Classic',
+          'Horror & Cult': 'Horror', 'Public Domain': 'Public Domain',
+          'Action & Bollywood': 'Action', 'Sci-Fi & Animation': 'Sci-Fi',
+          'Kids & Family': 'Kids', 'My List': 'My List'
         };
         p.classList.toggle('active', map[label] === cat);
       });
@@ -1772,7 +1769,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function getYtUrl(movie) {
+    function getSourceUrl(movie) {
+      if (movie.source === 'archive') return movie.detailsUrl;
       if (movie.url) return movie.url.replace('m.youtube.com', 'www.youtube.com');
       return `https://www.youtube.com/watch?v=${movie.id}`;
     }
@@ -1782,8 +1780,22 @@
       const movie = MOVIES[index];
       const modal = document.getElementById('playerModal');
       const frame = document.getElementById('playerFrame');
+      const archiveVideo = document.getElementById('archivePlayer');
 
-      frame.src = `https://www.youtube-nocookie.com/embed/${movie.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      if (movie.source === 'archive') {
+        frame.style.display = 'none';
+        frame.src = '';
+        archiveVideo.style.display = 'block';
+        archiveVideo.poster = movie.thumb || '';
+        archiveVideo.src = movie.videoUrl;
+        archiveVideo.play().catch(() => {});
+      } else {
+        archiveVideo.style.display = 'none';
+        archiveVideo.pause();
+        archiveVideo.src = '';
+        frame.style.display = 'block';
+        frame.src = `https://www.youtube-nocookie.com/embed/${movie.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      }
 
       document.getElementById('modalTitle').textContent = movie.title;
       document.getElementById('modalMeta').innerHTML = `
@@ -1796,7 +1808,9 @@
         <span class="meta-pill">★ ${esc(movie.rating)}</span>
       `;
       document.getElementById('modalDesc').textContent = movie.desc;
-      document.getElementById('modalYtLink').href = getYtUrl(movie);
+      const link = document.getElementById('modalYtLink');
+      link.href = getSourceUrl(movie);
+      link.textContent = movie.source === 'archive' ? '↗ Open on Archive.org' : '↗ Watch on YouTube';
       updateModalListBtn();
 
       modal.classList.add('open');
@@ -1818,7 +1832,11 @@
 
     function closePlayer() {
       document.getElementById('playerModal').classList.remove('open');
-      document.getElementById('playerFrame').src = '';
+      const frame = document.getElementById('playerFrame');
+      const archiveVideo = document.getElementById('archivePlayer');
+      frame.src = '';
+      archiveVideo.pause();
+      archiveVideo.src = '';
       document.body.style.overflow = '';
     }
 
@@ -1838,7 +1856,7 @@
             <li><strong>nh_cookie_consent_v1</strong> — your cookie consent choice and timestamp.</li>
           </ul>
           <h4>2. Third-Party Embeds</h4>
-          <p>Videos are streamed via YouTube's official embed player. When you play a video, YouTube/Google may process your IP address and set cookies under Google's Privacy Policy. We use <code>youtube-nocookie.com</code> for initial embeds where supported.</p>
+          <p>Videos are streamed via YouTube and Internet Archive players. When you play a video, those services may process your IP address and set cookies under their respective policies. We use <code>youtube-nocookie.com</code> for YouTube embeds where supported.</p>
           <h4>3. Your Rights</h4>
           <p>You can clear all locally stored preferences at any time by clearing your browser site data or clicking "Essential Only" / Cookie Settings.</p>
         `
@@ -1848,13 +1866,13 @@
         html: `
           <p>By accessing New Horizon Pictures, you agree to these Terms of Service.</p>
           <h4>1. Streaming Interface</h4>
-          <p>New Horizon Pictures provides a curated directory and embedded player for publicly available YouTube videos, including public domain cinema and third-party uploads. We do not host or upload video files.</p>
+          <p>New Horizon Pictures provides a curated directory and embedded player for publicly available YouTube videos and Internet Archive files, including public domain cinema and third-party uploads. We do not host or upload video files.</p>
           <h4>2. Acceptable Use</h4>
-          <p>You agree not to misuse the interface, attempt to disrupt service, or download/redistribute content in violation of applicable copyright laws or YouTube's Terms of Service.</p>
+          <p>You agree not to misuse the interface, attempt to disrupt service, or download/redistribute content in violation of applicable copyright laws or the source platform's Terms of Service.</p>
           <h4>3. Availability</h4>
-          <p>Embedded videos may become unavailable if the original YouTube uploader removes or restricts them. We are not responsible for third-party content availability.</p>
+          <p>Embedded videos may become unavailable if the original uploader removes or restricts them. We are not responsible for third-party content availability.</p>
           <h4>4. Disclaimer</h4>
-          <p>This service is provided "as is" without warranties of any kind. New Horizon Pictures is not liable for any damages arising from use of embedded third-party videos.</p>
+          <p>This service is provided "as is" without warranties of any kind.</p>
         `
       },
       cookies: {
@@ -1862,16 +1880,16 @@
         html: `
           <p>This Cookie Policy explains how New Horizon Pictures uses cookies and similar browser storage technologies.</p>
           <h4>1. What Are Cookies?</h4>
-          <p>Cookies are small text files stored by your browser. Similar technologies include <code>localStorage</code>, which stores key-value data locally without sending it on every HTTP request.</p>
+          <p>Cookies are small text files stored by your browser. Similar technologies include <code>localStorage</code>, which stores key-value data locally.</p>
           <h4>2. What We Use</h4>
           <ul>
-            <li><strong>Essential storage (localStorage):</strong> remembers your watchlist and cookie consent choice. Strictly necessary for the interface to function as requested.</li>
-            <li><strong>Third-party cookies (YouTube):</strong> when you play an embedded video, YouTube may set cookies to remember preferences, measure playback, or serve recommendations.</li>
+            <li><strong>Essential storage (localStorage):</strong> remembers your watchlist and cookie consent choice.</li>
+            <li><strong>Third-party cookies (YouTube / Internet Archive):</strong> when you play an embedded video, those platforms may set cookies to remember preferences or measure playback.</li>
           </ul>
           <h4>3. Managing Consent</h4>
-          <p>When you first visit, our banner lets you choose "Accept All" or "Essential Only". You can reopen this banner anytime via the <strong>Cookie Settings</strong> button in the footer. Clearing your browser data removes stored preferences.</p>
+          <p>Our banner lets you choose "Accept All" or "Essential Only". You can reopen it anytime via Cookie Settings in the footer.</p>
           <h4>4. No Advertising Cookies</h4>
-          <p>New Horizon Pictures itself does not deploy third-party advertising or tracking pixels. Any tracking that occurs during playback is governed by YouTube/Google policies.</p>
+          <p>New Horizon Pictures itself does not deploy third-party advertising or tracking pixels.</p>
         `
       },
       copyright: {
@@ -1879,17 +1897,11 @@
         html: `
           <p>New Horizon Pictures respects intellectual property rights and complies with applicable copyright laws, including the Digital Millennium Copyright Act (DMCA).</p>
           <h4>1. Hosting & Embeds</h4>
-          <p>We do not host video files on our servers. All titles are embedded via YouTube's official iframe player and remain hosted on YouTube by their respective uploaders.</p>
+          <p>We do not host video files on our servers. All titles are embedded via YouTube's official iframe player or streamed from Internet Archive public URLs.</p>
           <h4>2. Copyright Notice</h4>
-          <p>© 2026 New Horizon Pictures. All Rights Reserved. The New Horizon Pictures logo, site design, and branding are protected. Film titles, posters, thumbnails, and video content remain the property of their respective copyright holders.</p>
+          <p>© 2026 New Horizon Pictures. Site concept, branding & curation. All film titles, videos, thumbnails, and trademarks belong to their respective owners.</p>
           <h4>3. Takedown Requests</h4>
-          <p>If you are a copyright owner or authorized agent and believe an embedded link references infringing material, please contact the site operator with:</p>
-          <ul>
-            <li>Identification of the copyrighted work.</li>
-            <li>The exact YouTube URL/video ID embedded on this site.</li>
-            <li>Your contact information and a good-faith statement.</li>
-          </ul>
-          <p>Valid requests will result in prompt removal of the corresponding link from our directory. Note: to remove the video itself, a takedown should also be submitted directly to YouTube.</p>
+          <p>If you are a copyright owner or authorized agent and believe an embedded link references infringing material, please contact the site operator with identification of the work and the exact URL/video ID. Valid requests will result in prompt removal.</p>
         `
       }
     };
@@ -1909,7 +1921,7 @@
     }
 
     // ============================================================
-    // COOKIE CONSENT (localStorage based)
+    // COOKIE CONSENT
     // ============================================================
     function initCookies() {
       const saved = localStorage.getItem(COOKIE_KEY);
@@ -1943,7 +1955,7 @@
     }
 
     // ============================================================
-    // AUTO FETCH REAL TITLES FOR NEW LINKS (NoEmbed oEmbed API)
+    // AUTO FETCH REAL TITLES FOR NEW YOUTUBE LINKS
     // ============================================================
     async function hydrateAutoTitles() {
       const targets = MOVIES.filter(m => m.autoTitle && !m.titleFetched);
